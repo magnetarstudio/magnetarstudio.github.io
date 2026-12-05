@@ -47,12 +47,12 @@ html,body{height:100%;overflow:hidden;background:var(--dk);color:var(--ce);font-
 .btn i{font-style:normal;font-size:10px;letter-spacing:.24em;opacity:.75}
 .pst{border-radius:6px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.5)}
 .pst img{width:100%;height:100%;object-fit:cover;display:block}
-#gate{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:opacity .45s,transform .6s cubic-bezier(.7,0,.25,1);z-index:50}
+#gate{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:opacity .45s,transform .6s cubic-bezier(.7,0,.25,1);z-index:10060}
 #gate.off{opacity:0;transform:scale(0) rotate(13deg);pointer-events:none}
 #gate .lk{font-size:clamp(16px,2.2vw,24px);letter-spacing:.5em;margin-right:-.5em}
 #gate .tg{font-size:clamp(40px,7.5vw,104px);letter-spacing:-.025em;margin:4px 0 34px;line-height:1}
 #gate .tg b{font-weight:700;color:var(--tu)}
-#bar{position:fixed;left:50%;bottom:max(16px,2.6vh);transform:translateX(-50%);width:min(680px,94vw);display:flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;border-radius:99px;background:rgba(23,8,5,.84);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+#bar{position:fixed;left:50%;bottom:max(16px,2.6vh);transform:translateX(-50%);width:min(680px,94vw);display:flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;border-radius:99px;background:rgba(23,8,5,.84);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:10050}
 #bar.on{opacity:1;pointer-events:auto}
 #pp{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:var(--ce);color:var(--ox);cursor:pointer;display:grid;place-items:center}
 #tr{flex:1;height:34px;position:relative;cursor:pointer;touch-action:none}
@@ -63,20 +63,21 @@ html,body{height:100%;overflow:hidden;background:var(--dk);color:var(--ce);font-
 #tr #th{width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--tu);transition:transform .12s}
 #tr:active #th{transform:scale(1.3)}
 #tm{flex:none;font:500 12px Outfit;letter-spacing:.06em;color:#cdbfb0;font-variant-numeric:tabular-nums}
-#top{position:fixed;left:0;top:0;height:2px;background:var(--tu);width:0;z-index:45}
-#mark{position:fixed;top:22px;left:28px;font-size:12px;letter-spacing:.4em;z-index:45;opacity:0;transition:opacity .4s}
-#snd{position:fixed;top:16px;right:20px;z-index:45;border:0;background:transparent;color:var(--ce);font:500 10px Outfit;letter-spacing:.24em;padding:8px;cursor:pointer;opacity:0;transition:opacity .4s;display:flex;align-items:center;gap:8px}
+#top{position:fixed;left:0;top:0;height:2px;background:var(--tu);width:0;z-index:10050}
+#mark{position:fixed;top:22px;left:28px;font-size:12px;letter-spacing:.4em;z-index:10050;opacity:0;transition:opacity .4s}
+#snd{position:fixed;top:16px;right:20px;z-index:10050;border:0;background:transparent;color:var(--ce);font:500 10px Outfit;letter-spacing:.24em;padding:8px;cursor:pointer;opacity:0;transition:opacity .4s;display:flex;align-items:center;gap:8px}
 #snd i{display:flex;gap:2px;align-items:flex-end;height:10px}#snd i u{display:block;width:2px;background:var(--tu);height:100%;animation:eq 1s infinite ease-in-out}
 #snd i u:nth-child(2){animation-delay:-.3s}#snd i u:nth-child(3){animation-delay:-.6s}
 #snd.off i u{animation:none;height:2px;background:#cdbfb0}
 @keyframes eq{50%{height:30%}}
-#hint{position:fixed;left:50%;bottom:3.4vh;transform:translateX(-50%);font:500 10px Outfit;letter-spacing:.5em;color:#cdbfb0;opacity:0;transition:opacity .4s;z-index:39;text-align:center}
+#hint{position:fixed;left:50%;bottom:3.4vh;transform:translateX(-50%);font:500 10px Outfit;letter-spacing:.5em;color:#cdbfb0;opacity:0;transition:opacity .4s;z-index:10040;text-align:center;pointer-events:none}
+.mgl-snd{z-index:10070!important}
 #hint span{display:block;width:1px;height:26px;margin:10px auto 0;background:linear-gradient(var(--tu),transparent);animation:dr 1.6s infinite}
 @keyframes dr{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 #grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr .5s steps(4) infinite}
 @keyframes gr{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
 @media(max-width:600px){#mark{left:18px;top:18px;font-size:10px}#snd{right:10px;top:10px}#tm{font-size:11px}.chip{padding:8px 11px 7px;border-radius:11px}.chip b{font-size:22px}.chip span{font-size:7.5px;letter-spacing:.2em;margin-top:3px}}
-</style><link rel="icon" href="favicon.ico"><script src="lang.js?v=4"></script><script src="wa.js?v=1" defer></script></head><body>
+</style><link rel="icon" href="favicon.ico"><script src="lang.js?v=5"></script><script src="wa.js?v=1" defer></script></head><body>
 <canvas id="bg"></canvas>
 <div id="w"></div>
 <div id="grain"></div>
@@ -87,7 +88,7 @@ html,body{height:100%;overflow:hidden;background:var(--dk);color:var(--ce);font-
   <div class="lk">MAGNETAR</div>
   <div class="tg">Videos that <b>pull</b>.</div>
   <div class="btns">
-    <button class="btn p" id="go">TAKE THE TOUR<i>1:30 · RECOMMENDED</i></button>
+    <button class="btn p" id="go">TAKE THE TOUR<i>8 FILMS · RECOMMENDED</i></button>
     <a class="btn g" data-out="hub" href="index.html">EXPLORE ON YOUR OWN<i>THE WORLDS</i></a>
   </div>
 </div>
@@ -215,7 +216,10 @@ function start(){if(started)return;started=true;quiet=performance.now()+900;sfxI
   // inside this tap: touch every film once, so phones let each one play with sound later (iPhone rule)
   FILMS.forEach(f=>{const v=f.vid;if(!v.getAttribute('src')){v.preload='metadata';v.src=M+f.v}v.muted=muted;const p=v.play();if(p)p.catch(()=>{});v.pause()});
   $('gate').classList.add('off');setTimeout(()=>$('gate').style.display='none',650);
-  ['mark','snd'].forEach(id=>$(id).style.opacity=1);setTimeout(()=>{target=1;dir=1;lastAct=performance.now()},420)}
+  ['mark','snd'].forEach(id=>$(id).style.opacity=1);setTimeout(()=>{target=1;dir=1;lastAct=performance.now()},420);autoRun()}
+/* the tour drives itself through the two hook lines into film 01 (which starts on its own); any scroll/swipe/key hands the wheel to the visitor */
+let autoT=[];function autoRun(){autoT.forEach(clearTimeout);autoT=[];const t0=performance.now()+600;
+  [[2,2600],[3,5000]].forEach(([k,ms])=>autoT.push(setTimeout(()=>{if(!vis||lastAct>t0||Math.round(target)>=k)return;dir=1;target=k;lastAct=t0},ms)))}
 $('go').onclick=start;
 /* ---------- inside the site: the shell starts it inside its own tap (so phones allow sound) and takes the visitor back out ---------- */
 let vis=!EMB;
@@ -228,7 +232,7 @@ if(EMB){$('gate').style.display='none';
   window.tourStart=()=>{vis=true;try{setMute(localStorage.mg_snd==='0')}catch(e){}
     if(!started){start();return}
     wake();FILMS.forEach(f=>{const v=f.vid;v.muted=muted;if(v.getAttribute('src')){const p=v.play();if(p)p.catch(()=>{});v.pause()}});
-    cur=target=1;vel=0;lastStop=1;lastAct=performance.now()};
+    cur=target=1;vel=0;lastStop=1;lastAct=performance.now();autoRun()};
   window.tourStop=()=>{vis=false;FILMS.forEach(f=>{f.vid.pause();if(f.bvid)f.bvid.pause()})}}
 
 /* ---------- video bar (the film itself; the panel next to it plays muted on its own) ---------- */

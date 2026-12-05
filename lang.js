@@ -21,7 +21,7 @@
  'Work':'الشغل','Prices':'الأسعار','Start a project':'ابدأ مشروعك','▮▮ Sound':'▮▮ الصوت','Menu':'القائمة','‹ All worlds':'‹ كل العوالم',
  'Skip':'تخطَّ','go in':'ادخل','other worlds':'عوالم ثانية','Swipe ↑':'اسحب ↑','Swipe ← →':'اسحب ← →','Go in':'ادخل','Other worlds':'عوالم ثانية','Scroll ↓':'انزل ↓','Next ↓':'التالي ↓','‹ Back':'‹ رجوع','back':'رجوع','close':'إغلاق',
  // feed intro + lockup
- 'Click · sound on':'اضغط · مع الصوت','TAKE THE TOUR':'خذ الجولة','1:30 · RECOMMENDED':'١:٣٠ · ننصحك فيها','EXPLORE ON YOUR OWN':'تجوّل بنفسك',
+ 'Click · sound on':'اضغط · مع الصوت','TAKE THE TOUR':'خذ الجولة','1:30 · RECOMMENDED':'١:٣٠ · ننصحك فيها','8 FILMS · RECOMMENDED':'٨ أفلام · ننصحك فيها','EXPLORE ON YOUR OWN':'تجوّل بنفسك',
  'THE WORLDS':'العوالم','Just tell me what you do →':'قول لي وش تسوّون ←','Scroll ↓ tour · Esc worlds':'انزل ↓ للجولة · Esc للعوالم',
  'Hold me.':'اضغط مطوّل.','Keep holding.':'خلك ضاغط.','Almost.':'قرّبنا.','All in.':'يلا.',
  'Press and hold, or scroll down · the work comes in':'اضغط مطوّل أو انزل · الشغل يجيك','Touch and hold · the work comes in':'المس مطوّل · الشغل يجيك',
