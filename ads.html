@@ -63,7 +63,7 @@ body{--bg:#F4EEE6;--ink:#2B0F08;--chrome:#2B0F08;min-height:100vh}
 .line b{font-weight:700}
 .cnt{position:fixed;right:36px;top:84px;text-align:right;font-size:9px;letter-spacing:.26em;text-transform:uppercase;line-height:2.2;color:#7A5843;z-index:20}
 .cnt b{color:#2B0F08;margin-left:10px;display:inline-block;min-width:16px;font-variant-numeric:tabular-nums}
-.cnt b.up{color:#FF9F1C}
+.cnt b.up{color:#FF9F1C}.cnt .c3{margin:0;max-width:230px;font-size:12px;line-height:1.5;letter-spacing:0;text-transform:none;color:#5A3A2A}
 .note{position:fixed;right:36px;bottom:60px;width:230px;font-size:11px;line-height:1.5;color:#7A5843;border-left:2px solid #FF9F1C;padding-left:12px;z-index:20}
 .note b{color:#2B0F08;font-weight:600}
 .state{position:fixed;left:calc(50% + var(--fw)/2 + 26px);top:50%;font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:#7A5843;z-index:20;white-space:nowrap}
@@ -86,14 +86,14 @@ body.fo #inf{opacity:1;pointer-events:auto;transition-delay:.3s}
 .zh{background:rgba(244,238,230,.94);padding:7px 15px;border-radius:99px}
 @media(max-width:700px){body{--doorB:118px}.feed{padding-top:76px}.zh{bottom:calc(112px + env(safe-area-inset-bottom))}
  .line{left:0;right:0;width:auto;top:auto;bottom:0;padding:34px 0 34px;background:#F4EEE6;text-align:center;font-size:18px;box-shadow:0 -10px 20px #F4EEE6}.line br{display:none}
- .cnt{top:auto;bottom:70px;left:0;right:0;text-align:center;font-size:7.5px;line-height:1;z-index:21}.cnt br{display:none}.cnt b{margin:0 14px 0 6px;min-width:0}.note,.state{display:none}}
+ .cnt{top:auto;bottom:70px;left:0;right:0;text-align:center;font-size:7.5px;line-height:1;z-index:21}.cnt br{display:none}.cnt .c3{display:none}.cnt b{margin:0 14px 0 6px;min-width:0}.note,.state{display:none}}
 body.side,body.side *{cursor:zoom-out}
 .stip{position:fixed;left:0;top:0;z-index:60;pointer-events:none;font:500 11px/1 Outfit,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#F4EEE6;background:#2B0F08;padding:8px 12px;border-radius:99px;opacity:0;transition:opacity .12s;white-space:nowrap}
 .stip i{font-style:normal;margin-right:4px}
 body.side .stip{opacity:1}
 </style><link rel="icon" href="favicon.ico"><script src="wa.js?v=2" defer></script></head><body>
 <div class=feed id=fd></div>
-<div class=cnt>Scrolled past<b id=c1>0</b><br>Stopped by us<b id=c2>0</b></div>
+<div class=cnt><p class=c3>The first three seconds decide most of the result. We rebuild those three seconds.</p><b id=c1 hidden></b><b id=c2 hidden></b></div>
 <div class=line id=ln>Try to scroll <b>past.</b></div>
 <div class=state id=st><i></i><span>Scrolling</span></div>
 <div id=dim></div><div id=inf></div>
@@ -109,14 +109,14 @@ const ad=(tag,title,cc,sh,len,brand,ser,vid)=>{const i=AD.length;AD.push({tag,ti
  <div class="cov${vid?' im':''}" style="--cc:${cc}${vid?`;--im:url(media/${vid}.webp)`:''}"><small>${brand}</small><h3>${title}</h3></div></div>
  ${ser?`<div class=ser>${Array.from({length:6},(_,k)=>`<i${k===ser-1?' class=on':''}></i>`).join('')}</div>`:'<div class=ft><i></i><i></i><i></i></div>'}</div>`};
 const MON=['Feb','March','April','May','June','July'];
-const G3=()=>grey('Not ours')+grey('Not ours',1)+grey('Not ours');   // three normal posts between two of ours
+const G3=()=>grey("Another brand's post")+grey("Another brand's post",1)+grey("Another brand's post");   // three normal posts between two of ours
 const BR=['#C9673A','#3E5C76','#8E3B22','#D9A05B','#2F4858'],SHP=['sq','person','tri','ring','bars'];
 const vtl=id=>`<video class=av src="media/${id}.mp4" poster="media/${id}.webp?v=45" muted playsinline loop preload=none></video>`;   // V30: 18 reels, none downloads until it is on screen
 // V41: display names (v7.js stays as prep_v7.py writes it): series names match the other worlds, no duration tags, no shouting
 const ATT={'WAIT':'Wait','A CRM That Summarises Every Call':'A CRM That Summarizes Every Call','Pain Must Not Stop Your Day':"Pain Shouldn’t Stop Your Day"},ABR={MCP:'8X MCP'};
 const ADL=ADW.map((r,i)=>{const t0=r.t.replace(/ \(\d+ s\)$/,''),[b0,t1]=t0.includes(': ')?t0.split(': '):['',t0],mo=/^Monthly (\d+)/.exec(r.t),br=mo?'Growing Pains':(ABR[b0]||b0),ti=ATT[t1]||t1;
  return ad(br?'Ad · '+br:'Ad',ti.replace(/(.{18,}?) /g,'$1<br>'),BR[i%5],SHP[i%5],Math.round(r.dur),br,mo?+mo[1]%7:0,'c/'+r.id)});
-$('#fd').innerHTML=grey('Not ours',1)+ADL.join(G3())+`<div class=run id=run><div class=end><span>Keep scrolling</span><i class=ar></i></div></div>`;
+$('#fd').innerHTML=grey("Another brand's post",1)+ADL.join(G3())+`<div class=run id=run><div class=end><span>Keep scrolling</span><i class=ar></i></div></div>`;
 coach({gone:1,t:3000,d:[[['Scroll'],'try to scroll past'],[['Click'],'watch it big'],[['Scroll ↑'],'back']],p:[[['Swipe ↑'],'try to scroll past'],[['Tap'],'watch it big']]});
 const DOOR=door('music','Keep scrolling');let dv=0,dA=0,touched=false;
 const EL=[...document.querySelectorAll('.post.ad')];EL.forEach((el,i)=>{AD[i].v=el.querySelector('.av');if(AD[i].v){vbind(AD[i].v);AD[i].v.loop=true}});
@@ -216,7 +216,7 @@ function where(){CTA.set(FO>=0);RAIL.set(['Feed','Ad'],FO>=0?1:0);AR.show(FO>=0)
   :live>=0?`<b>Click</b> to watch it big  ·  <b>Scroll</b> to keep going`:`<b>Scroll</b> the feed  ·  <b>Click</b> one of ours to watch it big`)}
 ['wheel','touchstart','pointerdown'].forEach(ev=>addEventListener(ev,()=>touched=true,{passive:true}));
 function setLine(h){h=(window.mgT||(s=>s))(h);if($('#ln').innerHTML!==h){$('#ln').style.opacity=0;setTimeout(()=>{$('#ln').innerHTML=h;$('#ln').style.opacity=1},180)}}
-function bump(id,v){const b=$(id);b.textContent=v;b.classList.add('up');setTimeout(()=>b.classList.remove('up'),500)}
+function bump(id,v){const b=$(id);if(!b)return;b.textContent=v;b.classList.add('up');setTimeout(()=>b.classList.remove('up'),500)}
 function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;
  const s=now-lastScroll<180;
  if(s!==scrolling){scrolling=s;$('#st').classList.toggle('on',!s);$('#st span').textContent=s?'Scrolling · covers':'Stopped'}

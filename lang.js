@@ -79,7 +79,7 @@
  'to see every cut · drag the timeline to scrub ·':'تشوف كل الكتات · اسحب التايملاين للتقديم ·','Point at a cut to play it ·':'أشّر على كت يشتغل ·','Tap a cut to watch from there ·':'اضغط على كت تشوف من عنده ·',
  'to watch from there ·':'تشوف من عنده ·','back to the edit':'رجوع للمونتاج',
  // ads
- 'Scrolled past':'تعدّيتها','Stopped by us':'وقّفتك','Scrolling':'تقليب','Not ours':'مو حقنا',
+ 'Scrolled past':'تعدّيتها','Stopped by us':'وقّفتك','Scrolling':'تقليب','Not ours':'مو حقنا',"Another brand's post":'بوست براند ثاني','The first three seconds decide most of the result. We rebuild those three seconds.':'أول ٣ ثواني تحدد أغلب النتيجة. إحنا نعيد بناء الثلاث ثواني.',
  'to watch it big ·':'تشوفه كبير ·','to keep going':'تكمّل','next ad ·':'الإعلان اللي بعده ·','back to the feed':'رجوع للفيد','the feed ·':'في الفيد ·','the feed':'في الفيد','one of ours to watch it big':'على واحد من شغلنا تشوفه كبير',
  // music
  'Beat sound · off':'صوت الإيقاع · مقفول','Beat sound · on':'صوت الإيقاع · شغّال','Paused':'موقّف','· on the beat':'· على الإيقاع','· lands on beat':'· تنزل على الضربة','Cut':'كت',
