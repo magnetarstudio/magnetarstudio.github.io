@@ -28,7 +28,7 @@
  'The worlds are made for a standing phone':'العوالم مصممة للجوال وهو واقف','Turn your phone upright':'وقّف جوالك',
  'The work · 144 films · 18 designs':'الشغل · ١٤٤ فيلم · ١٨ تصميم',
  // hub: worlds
- 'AI Films':'أفلام AI','Real Shoots':'تصوير حقيقي','Ads':'إعلانات','Music Videos':'كليبات','Motion':'موشن','Graphic Design':'جرافيك ديزاين',
+ 'AI Films':'أفلام AI','Real Shoots':'تصوير حقيقي','Clinics and hospitals — 50 films':'عيادات ومستشفيات — ٥٠ فيلماً','The Doctors alone is 29 films. Anesthesia, hospital documentaries, smile stories and doctor interviews make the rest. Shot and cut for hospitals and clinics in Egypt.':'مسلسل The Doctors وحده ٢٩ فيلماً. والباقي تخدير، وأفلام وثائقية عن المستشفيات، وقصص ابتسامة، ومقابلات أطباء. صوّرناها وسوّينا مونتاجها لمستشفيات وعيادات في مصر.','Ads':'إعلانات','Music Videos':'كليبات','Motion':'موشن','Graphic Design':'جرافيك ديزاين',
  'stories made with AI':'قصص مصنوعة بالـAI','shot & cut · testimonials':'تصوير ومونتاج · آراء العملاء','products · brands':'منتجات · براندات','songs · music videos':'أغاني · كليبات',
  'Films and series made with AI. Every shot is drawn in pencil first.':'أفلام ومسلسلات مصنوعة بالـAI. كل لقطة نرسمها بالقلم أول.',
  'Doctors, founders and clients on camera. Shot, cut and captioned under one roof.':'دكاترة ومؤسسين وعملاء قدّام الكاميرا. تصوير ومونتاج وكابشن تحت سقف واحد.',
@@ -129,6 +129,7 @@
   var plu=function(n,few,many){n=+n;return n+' '+(n>2&&n<11?few:many)};
   var P=[
    [/^Film · (\d+:\d\d)$/,'فيلم · $1'],[/^Film · (\d+:\d\d) · (\d+) cuts$/,'فيلم · $1 · $2 كت'],
+   [/^(Doctor explainers|Procedure explainers|Patient stories|Dental explainers|Doctor interviews) · (\d+) films$/,function(m,j,n){return {'Doctor explainers':'شرح دكاترة','Procedure explainers':'شرح إجراءات','Patient stories':'قصص مرضى','Dental explainers':'شرح أسنان','Doctor interviews':'مقابلات أطباء'}[j]+' · '+plu(n,'أفلام','فيلم')}],
    [/^Series · (\d+) films$/,function(m,n){return 'مسلسل · '+plu(n,'أفلام','فيلم')}],
    [/^Motion · ([\d:]+) · (\d+:\d\d)$/,'موشن · $1 · $2'],[/^Ad · (.+)$/,'إعلان · $1'],
    [/^to (open|watch|play) (.+?)( ·)?$/,function(m,v,t,d){return {open:'تفتح ',watch:'تشوف ',play:'تشغّل '}[v]+t+(d||'')}],
