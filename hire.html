@@ -18,7 +18,7 @@
 <meta name="theme-color" content="#2B0F08">
 <link rel="icon" href="favicon.ico">
 <link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="hire.css?v=1">
+<link rel="stylesheet" href="hire.css?v=2">
 <script>/* follow the site's EN / عربي choice (lang.js switch); the عربي/EN link keeps your place on the page */(function(){var me='en',other='ar/hire.html';try{var l=localStorage.getItem('mg-lang');if(l&&l!==me){location.replace(other+location.hash);return}}catch(_){}
 addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.ln');if(!a)return;try{localStorage.setItem('mg-lang',me==='en'?'ar':'en');sessionStorage.setItem('mg-hire-y',String(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)))}catch(_){}});
 addEventListener('load',function(){try{var y=sessionStorage.getItem('mg-hire-y');if(y!=null){sessionStorage.removeItem('mg-hire-y');scrollTo(0,+y*(document.documentElement.scrollHeight-innerHeight))}}catch(_){}});
@@ -52,13 +52,14 @@ addEventListener('pageshow',function(e){try{var l=localStorage.getItem('mg-lang'
 
 <section id="prices">
  <h2>Ways to work <b>together</b></h2>
- <p class="note">Final price after the brief. Every project: written contract, 2 revision rounds, 50% to start, 50% before final delivery.</p>
+ <p class="note">Final price after the brief. Every project: written contract, 2 revision rounds, 50% to start and 50% before final delivery, files in every format you need (1:1, 4:5, 9:16, 16:9), Arabic and English versions.</p>
  <div class="cards three">
-  <article class="pr"><h3>One</h3><p>One video that does one job. Up to 30 seconds: motion, AI or a real shoot.</p><p class="price">From <b>$600</b> <span>per video</span></p></article>
-  <article class="pr"><h3>Story</h3><p>A short film people watch to the end. Up to 90 seconds, every shot drawn in pencil first.</p><p class="price">From <b>$1,500</b> <span>per film</span></p></article>
-  <article class="pr"><h3>Monthly</h3><p>A new video every week: 4 a month, one look across all four. Three months to start.</p><p class="price">From <b>$1,500</b> <span>/month</span></p></article>
+  <article class="pr"><h3>One</h3><p>One video that does one job. Up to 30 seconds: motion, AI or a real shoot.</p><p class="price">From <b>$600</b> <span>per video</span></p><p class="for">For a single launch, a single offer, or a test before a bigger commitment.</p></article>
+  <article class="pr"><h3>Story</h3><p>A short film people watch to the end. Up to 90 seconds, every shot drawn in pencil first.</p><p class="price">From <b>$1,500</b> <span>per film</span></p><p class="for">For a brand film, a founder story, or a page that has to carry the whole company.</p></article>
+  <article class="pr"><h3>Monthly</h3><p>A new video every week: 4 a month, one look across all four. Three months to start.</p><p class="price">From <b>$1,500</b> <span>/month</span></p><p class="for">For a brand that runs ads every week and needs a new cut every week.</p></article>
  </div>
- <p class="ag"><a href="https://wa.me/201015635673?text=Hi%20MAGNETAR%2C%20we%27re%20an%20agency%20and%20want%20to%20talk%20about%20working%20together." target="_blank" rel="noopener">Agencies? Let's talk →</a></p>
+ <p class="ag"><a href="#agencies">Agencies? Let's talk →</a></p>
+ <div class="agb" id="agencies"><h3>Agencies: white-label capacity</h3><p>We work behind your name. NDA before the first brief, no contact with your client, no logo of ours on any file, two revision rounds on every cut, 48 hours for short form. Priced per client slot, per month.</p><p class="ag"><a href="https://wa.me/201015635673?text=Hi%20MAGNETAR%2C%20we%27re%20an%20agency%20and%20want%20to%20talk%20about%20working%20together." target="_blank" rel="noopener">Talk to us about a client slot →</a></p></div>
 </section>
 
 <section>
