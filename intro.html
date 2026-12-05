@@ -6,7 +6,7 @@
 <meta property="og:type" content="website"><meta property="og:url" content="https://magnetarstudio.github.io/">
 <meta property="og:image" content="https://magnetarstudio.github.io/og-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel=preload href="fonts/outfit-latin.woff2" as=font type="font/woff2" crossorigin><link rel=stylesheet href="kit.css?v=47"><script src="lang.js?v=5"></script><script src="kit.js?v=45"></script>
+<link rel=preload href="fonts/outfit-latin.woff2" as=font type="font/woff2" crossorigin><link rel=stylesheet href="kit.css?v=47"><script src="lang.js?v=6"></script><script src="kit.js?v=45"></script>
 <style>
 /* ONE SHOT. The whole site is one camera around ONE point: the Tungsten dot.
    Intro: hold, and every film on the contact wall is pulled into the dot. When it has them all, the dot gives birth
@@ -227,7 +227,7 @@ body{--coachB:18px}
 @media(max-width:700px){#lgc{flex-direction:column;align-items:center;gap:10px}#lgc button{min-width:236px;font-size:13px;padding:14px 22px 13px}}
 #tw{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;z-index:2500;background:#170805;opacity:0;pointer-events:none;transition:opacity .45s}
 #tw.on{opacity:1;pointer-events:auto}
-</style><link rel="icon" href="favicon.ico"><script src="wa.js?v=1" defer></script></head><body>
+</style><link rel="icon" href="favicon.ico"><script src="wa.js?v=2" defer></script></head><body>
 <div id=sc>
  <canvas id=cv></canvas><i class=veil id=veil></i>
  <svg id=rg></svg>
@@ -435,11 +435,13 @@ let ctFrom='',ctLock=0,ctOpen=0,ctWD=0,ctW=0,ctWL=0,kbUse=false,ctS=0,ctPk='';$(
 addEventListener('keydown',()=>{kbUse=true},true);addEventListener('pointerdown',()=>{kbUse=false;ct.classList.remove('kb')},true);
 const CHT=['<b>Enter</b> talk it through  ·  <b>← →</b> or pick a package  ·  <b>Esc</b> close','<b>← →</b> choose  ·  <b>Enter</b> pick  ·  <b>Tab</b> to type  ·  <b>↓</b> next  ·  <b>↑</b> back','<b>← →</b> choose  ·  <b>Enter</b> send  ·  <b>↑</b> back  ·  <b>Esc</b> close'];
 function brief(){const what=[...document.querySelectorAll('#chips .sel')].map(b=>b.textContent),pk=PK.find(o=>o.k===ctPk),one=g=>{const b=document.querySelector(`#ci [data-g=${g}].sel`);return b?b.textContent:''},
-  v=id=>($('#'+id).value||'').trim(),L=['Hi MAGNETAR,',''];
+  v=id=>($('#'+id).value||'').trim(),A=document.documentElement.classList.contains('mg-ar'),U={'per video':'للفيديو','per film':'للفيلم','per month':'شهرياً'},L=[A?'هلا MAGNETAR،':'Hi MAGNETAR,',''];
+ if(A){L.push(pk?`الباقة: ${pk.n} (من ${CUR}${pk.p} ${U[pk.u]||pk.u})`:'الباقة: مو متأكد، اقترحوا لي وحدة');L.push('أحتاج: '+(what.join('، ')||'…'));
+  if(one('len'))L.push('المدة: '+one('len'));if(one('when'))L.push('متى: '+one('when'));if(v('bfn'))L.push('الاسم: '+v('bfn'));if(v('bfb'))L.push('البراند: '+v('bfb'))}else{
  L.push(pk?`Package: ${pk.n} (from ${CUR}${pk.p} ${pk.u})`:'Package: not sure yet, suggest one');L.push('I need: '+(what.join(', ')||'…'));
- if(one('len'))L.push('Length: '+one('len'));if(one('when'))L.push('When: '+one('when'));if(v('bfn'))L.push('Name: '+v('bfn'));if(v('bfb'))L.push('Brand: '+v('bfb'));
+ if(one('len'))L.push('Length: '+one('len'));if(one('when'))L.push('When: '+one('when'));if(v('bfn'))L.push('Name: '+v('bfn'));if(v('bfb'))L.push('Brand: '+v('bfb'))}
  if(v('bfl'))L.push('',v('bfl'));return L.join('\n')}
-const upd=()=>document.querySelectorAll('#ci .bfo').forEach(e=>e.textContent=brief());
+const upd=()=>document.querySelectorAll('#ci .bfo').forEach(e=>e.textContent=brief());document.addEventListener('mglang',()=>upd());
 const ctItems=()=>[...document.querySelectorAll('#ci .stp.on button,#ci .stp.on input')];
 const ctF=el=>{if(el){el.focus({preventScroll:true});if(kbUse)ct.classList.add('kb')}};
 function ctStep(n,nofocus){n=clamp(n,0,2);if(n===ctS&&!nofocus)return;

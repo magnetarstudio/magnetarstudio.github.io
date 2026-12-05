@@ -28,7 +28,7 @@
  'The worlds are made for a standing phone':'العوالم مصممة للجوال وهو واقف','Turn your phone upright':'وقّف جوالك',
  'The work · 144 films · 18 designs':'الشغل · ١٤٤ فيلم · ١٨ تصميم',
  // hub: worlds
- 'AI Films':'أفلام AI','Real Shoots':'تصوير حقيقي','Clinics and hospitals — 50 films':'عيادات ومستشفيات — ٥٠ فيلماً','The Doctors alone is 29 films. Anesthesia, hospital documentaries, smile stories and doctor interviews make the rest. Shot and cut for hospitals and clinics in Egypt.':'مسلسل The Doctors وحده ٢٩ فيلماً. والباقي تخدير، وأفلام وثائقية عن المستشفيات، وقصص ابتسامة، ومقابلات أطباء. صوّرناها وسوّينا مونتاجها لمستشفيات وعيادات في مصر.','Ads':'إعلانات','Music Videos':'كليبات','Motion':'موشن','Graphic Design':'جرافيك ديزاين',
+ 'AI Films':'أفلام AI','Real Shoots':'تصوير حقيقي','From $600':'من ٦٠٠ دولار','Clinics and hospitals — 50 films':'عيادات ومستشفيات — ٥٠ فيلماً','The Doctors alone is 29 films. Anesthesia, hospital documentaries, smile stories and doctor interviews make the rest. Shot and cut for hospitals and clinics in Egypt.':'مسلسل The Doctors وحده ٢٩ فيلماً. والباقي تخدير، وأفلام وثائقية عن المستشفيات، وقصص ابتسامة، ومقابلات أطباء. صوّرناها وسوّينا مونتاجها لمستشفيات وعيادات في مصر.','Ads':'إعلانات','Music Videos':'كليبات','Motion':'موشن','Graphic Design':'جرافيك ديزاين',
  'stories made with AI':'قصص مصنوعة بالـAI','shot & cut · testimonials':'تصوير ومونتاج · آراء العملاء','products · brands':'منتجات · براندات','songs · music videos':'أغاني · كليبات',
  'Films and series made with AI. Every shot is drawn in pencil first.':'أفلام ومسلسلات مصنوعة بالـAI. كل لقطة نرسمها بالقلم أول.',
  'Doctors, founders and clients on camera. Shot, cut and captioned under one roof.':'دكاترة ومؤسسين وعملاء قدّام الكاميرا. تصوير ومونتاج وكابشن تحت سقف واحد.',
@@ -175,11 +175,11 @@
   window.mgT=function(html){if(!AR)return html;var t=document.createElement('template');t.innerHTML=html;var w=H[key(t.content.textContent)];
     if(w!=null&&/[A-Za-z]/.test(html)){MG.push(html);return '<span class="t-ar" dir="rtl" data-mgw data-mgo="'+(MG.length-1)+'">'+w+'</span>'}
     TPL=true;try{run(t.content)}finally{TPL=false}var d=document.createElement('div');d.appendChild(t.content);return d.innerHTML};
-  var ff=document.createElement('style');ff.textContent='@font-face{font-family:"Hazm";font-style:normal;font-weight:300 700;font-display:swap;src:url('+BASE+'fonts/hazm-ar.woff2) format("woff2");unicode-range:U+0600-06FF,U+200C-200F}.mglang{cursor:pointer}'
+  var ff=document.createElement('style');ff.textContent='@font-face{font-family:"Hazm";font-style:normal;font-weight:300 700;font-display:swap;src:url('+BASE+'fonts/hazm-ar.woff2) format("woff2");unicode-range:U+0600-06FF,U+200C-200F}.mglang{cursor:pointer}.mgfrom{text-decoration:none;white-space:nowrap;cursor:pointer;color:var(--tu,#FF9F1C)!important}.mgfrom.dot::after{content:" ·";color:var(--sub,#a99)}'
    +'.t-ar,.t-ar *{font-family:Hazm,Outfit,system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;word-spacing:.22em}'
    +'html.mg-ar input,html.mg-ar textarea{font-family:Hazm,Outfit,system-ui,sans-serif}'
    // the Start a project panel is a form, not art: it reads right to left (the brief itself stays English for now)
-   +'html.mg-ar #ci{direction:rtl}html.mg-ar #ci .bfo{direction:ltr;unicode-bidi:isolate;display:block;text-align:left}html.mg-ar #ci .sk{text-align:right}html.mg-ar #ci .sk .ar{margin-left:0;margin-right:auto}html.mg-ar #ci .sk .ar i{transform:scaleX(-1)}html.mg-ar #ci .ctop{direction:ltr}html.mg-ar #ci b>i.t-ar{margin-inline-start:.35em}'
+   +'html.mg-ar #ci{direction:rtl}html.mg-ar #ci .bfo{direction:rtl;unicode-bidi:plaintext;display:block;text-align:right}html.mg-ar #ci .sk{text-align:right}html.mg-ar #ci .sk .ar{margin-left:0;margin-right:auto}html.mg-ar #ci .sk .ar i{transform:scaleX(-1)}html.mg-ar #ci .ctop{direction:ltr}html.mg-ar #ci b>i.t-ar{margin-inline-start:.35em}'
    // in the worlds the layout stays left to right: an Arabic line keeps the side its box was designed for
    +(/intro\.html|\/$|index\.html/.test(location.pathname)?'':':where(.t-ar){text-align:match-parent}');
   (document.head||document.documentElement).appendChild(ff);
@@ -188,7 +188,7 @@
     if(r.type==='characterData'){var p=r.target.parentNode;if(p)run(p)}
     else for(var j=0;j<r.addedNodes.length;j++){var a=r.addedNodes[j];if(a.nodeType===1)run(a);else if(a.nodeType===3&&a.parentNode)run(a.parentNode)}}});
   mo.observe(document.documentElement,{childList:true,subtree:true,characterData:true});
-  function flag(){var h=document.documentElement;h.lang=AR?'ar':'en';h.classList.toggle('mg-ar',AR);window.MG_LANG=AR?'ar':'en';
+  function flag(){var h=document.documentElement;h.lang=AR?'ar':'en';h.classList.toggle('mg-ar',AR);window.MG_LANG=AR?'ar':'en';try{setTimeout(function(){document.dispatchEvent(new Event('mglang'))},0)}catch(_){}
     var bs=document.querySelectorAll('.mglang');for(var i=0;i<bs.length;i++)window.mgLabel(bs[i])}
   function toAR(){if(AR)return;AR=true;font();flag();if(document.body){LIVE=document.readyState!=='loading';try{run(document.body)}finally{LIVE=false}}}
   function toEN(){if(!AR)return;AR=false;var i,r;
@@ -223,6 +223,10 @@
   function fix(b,css){b.style.cssText+=';position:'+(css.pos||'fixed')+';z-index:'+(css.z||46)+';color:'+(css.c||'var(--ce,#f3e9dc)')+';font-size:10px;font-weight:500;padding:8px;line-height:1;opacity:.85';if(!b.style.fontFamily)b.style.fontFamily='Outfit,sans-serif'}
   function ensure(){
     var nav=document.querySelector('.top nav');if(nav&&!nav.querySelector('.mglang'))nav.insertBefore(mk(),nav.firstChild);
+    // one price line in the top bar of every world (reviewer list A1.2): "From $600" -> the prices page; on desktop it reads "From $600 · Prices"
+    if(nav&&!nav.querySelector('.mgfrom')){var pr=nav.querySelector('.pr'),m=document.createElement('a');m.className='mgfrom'+(pr?' dot':'');m.href='hire.html#prices';m.target='_top';m.setAttribute('data-noswipe','');m.textContent='From $600';
+      ['pointerdown','mousedown','touchstart','pointerup','mouseup','touchend','click'].forEach(function(k){m.addEventListener(k,function(e){e.stopPropagation()},{passive:true})});
+      nav.insertBefore(m,pr||nav.lastElementChild);if(AR&&window.mgT)m.innerHTML=window.mgT(m.innerHTML)}
     var ct=document.querySelector('#ci .ctop');if(ct&&!ct.querySelector('.mglang')){var c=mk();c.style.marginLeft='22px';c.style.padding='8px';c.style.opacity='.8';ct.appendChild(c)}
     var fi=document.getElementById('fi');if(fi&&!fi.querySelector(':scope>.mglang')){var f=mk();fix(f,{z:31,pos:'absolute',c:'#F4EEE6'});fi.appendChild(f);var sk=fi.querySelector('.skip');(function pf(){if(!f.isConnected)return;var r=sk&&sk.getBoundingClientRect();if(r&&r.width){f.style.top=Math.round(r.top+(r.height-f.offsetHeight)/2)+'px';f.style.right=Math.round(innerWidth-r.left+10)+'px'}else{f.style.top='22px';f.style.right='26px'}setTimeout(pf,500)})()}
     var snd=document.getElementById('snd');if(snd&&document.getElementById('mark')&&!document.querySelector('.mglang.mgl-snd')){var b=mk();b.classList.add('mgl-snd');fix(b,{z:2000});
