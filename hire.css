@@ -93,6 +93,7 @@ h3{font-size:19px;font-weight:700;margin-bottom:6px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover,.mgwa:hover{transform:none}}
 /* 2026-12-05: who each tier is for, the agencies block */
-.pr .for{margin-top:12px;padding-top:12px;border-top:1px solid var(--ln);color:var(--ink)!important;font-size:14px}
+.pr .pr .in{margin-top:10px;font-size:13.5px;line-height:1.5;color:var(--ink);opacity:.85}.pr .in b{font-weight:600}
+.for{margin-top:12px;padding-top:12px;border-top:1px solid var(--ln);color:var(--ink)!important;font-size:14px}
 .agb{margin-top:34px;border:1px solid rgba(255,159,28,.35);border-radius:14px;padding:26px 24px;max-width:820px}
 .agb h3{font-size:22px}.agb p{color:var(--mu);margin-top:8px}.agb .ag{margin-top:16px}
