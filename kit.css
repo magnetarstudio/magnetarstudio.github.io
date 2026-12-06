@@ -108,7 +108,7 @@ video{display:block}
 @media(max-width:700px){.wcta{left:14px;bottom:14px}}
 /* V28 phones: pill left, page dots right, the hint wraps above them (last, so it wins) */
 @media(max-width:700px){
- .zh{bottom:calc(66px + env(safe-area-inset-bottom));width:calc(100% - 36px);white-space:normal;text-align:center;line-height:1.75;letter-spacing:.2em;font-size:9.5px}
+ .zh{bottom:calc(66px + env(safe-area-inset-bottom));width:calc(100% - 94px);margin-left:-29px;white-space:normal;text-align:center;line-height:1.75;letter-spacing:.2em;font-size:9.5px}   /* V2 2026-12-06: the hint stops short of the WhatsApp button (it sat under it) */
  .zr{top:auto;bottom:calc(30px + env(safe-area-inset-bottom));right:20px;transform:none;flex-direction:row;gap:13px}
  .zr:before{left:4px;right:4px;top:3.5px;bottom:auto;width:auto;height:1px}.zr em{display:none}.zr span{gap:0}
  .wcta{bottom:calc(14px + env(safe-area-inset-bottom))}}

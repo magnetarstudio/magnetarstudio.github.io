@@ -6,7 +6,7 @@
 <meta property="og:type" content="website"><meta property="og:url" content="https://magnetarstudio.github.io/ads.html">
 <meta property="og:image" content="https://magnetarstudio.github.io/og-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel=stylesheet href="kit.css?v=45"><script src="lang.js?v=9"></script><script src="kit.js?v=45"></script><script src="media/v7.js"></script>
+<link rel=stylesheet href="kit.css?v=48"><script src="lang.js?v=9"></script><script src="kit.js?v=45"></script><script src="media/v7.js"></script>
 <style>
 /* ADS · THE FEED. Gesture: SCROLL up / down (or ↑ ↓ Space). Grey posts are "everyone else"; ours have the orange ring.
    v6: the feed never moves by itself. Stop on one of ours: it plays (and loops, like a real reel). Click it (or Enter) = it opens big,
@@ -24,7 +24,7 @@ body{--bg:#F4EEE6;--ink:#2B0F08;--chrome:#2B0F08;min-height:100vh}
 .post .ph s{height:6px;width:90px;border-radius:9px;background:#D8D0C4;text-decoration:none}
 .post .ph em{white-space:nowrap;margin-left:auto;font-style:normal;font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:#A89C8C;border:1px solid #D2C9BC;border-radius:99px;padding:3px 7px}
 .post .bx{aspect-ratio:9/16;border-radius:9px;background:#DED6CA;position:relative;overflow:hidden}
-.post .bx.p45{aspect-ratio:4/5}
+.post .bx.p45{aspect-ratio:4/5}@media(max-width:700px){.post .bx.lead{aspect-ratio:16/9}}   /* V2 2026-12-06: on phones the first (grey) post is short, so the first ad is on the first screen */
 .post .ft{display:flex;gap:10px;margin-top:9px}.post .ft i{width:18px;height:6px;border-radius:9px;background:#D8D0C4}
 .post.ad{background:#fff;outline:2px solid #FF9F1C}
 .post.ad .ph i{background:#FF9F1C}
@@ -98,13 +98,15 @@ body.side .stip{opacity:1}
 <div class=state id=st><i></i><span>Scrolling</span></div>
 <div id=dim></div><div id=inf></div>
 <script>
+const mss=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};   // V2 2026-12-06: 75 s reads 1:15, not 0:75
+
 document.body.insertAdjacentHTML('afterbegin',topbar('Ads'));linkHome();
 const fw=PH?Math.min(340,innerWidth-40):Math.round(Math.min(340,(innerHeight-190)*9/16));document.body.style.setProperty('--fw',fw+'px');
-const grey=(t,r)=>`<div class=post><div class=ph><i></i><s></s><em>${t}</em></div><div class="bx${r?' p45':''}"></div><div class=ft><i></i><i></i><i></i></div></div>`;
+const grey=(t,r)=>`<div class=post><div class=ph><i></i><s></s><em>${t}</em></div><div class="bx${r?' p45':''}${r===2?' lead':''}"></div><div class=ft><i></i><i></i><i></i></div></div>`;
 let AD=[];
 const ad=(tag,title,cc,sh,len,brand,ser,vid)=>{const i=AD.length;AD.push({tag,title,len,brand,ser,t:0,seen:false,played:0,counted:false,vid});
  return `<div class="post ad" data-a=${i}><div class=ph><i></i><s></s><em>${tag}</em></div><div class=bx>
- ${tile({n:'',c:cc,s:sh,r:'9/16'})}${vid?vtl(vid):''}<i class=pg></i><span class=tm>0:00 / 0:${String(len).padStart(2,'0')}</span>
+ ${tile({n:'',c:cc,s:sh,r:'9/16'})}${vid?vtl(vid):''}<i class=pg></i><span class=tm>0:00 / ${mss(len)}</span>
  <div class=cap><b>${title.replace('<br>',' ')}</b>${brand}</div>
  <div class="cov${vid?' im':''}" style="--cc:${cc}${vid?`;--im:url(media/${vid}.webp)`:''}"><small>${brand}</small><h3>${title}</h3></div></div>
  ${ser?`<div class=ser>${Array.from({length:6},(_,k)=>`<i${k===ser-1?' class=on':''}></i>`).join('')}</div>`:'<div class=ft><i></i><i></i><i></i></div>'}</div>`};
@@ -116,7 +118,7 @@ const vtl=id=>`<video class=av src="media/${id}.mp4" poster="media/${id}.webp?v=
 const ATT={'WAIT':'Wait','A CRM That Summarises Every Call':'A CRM That Summarizes Every Call','Pain Must Not Stop Your Day':"Pain Shouldn’t Stop Your Day"},ABR={MCP:'8X MCP'};
 const ADL=ADW.map((r,i)=>{const t0=r.t.replace(/ \(\d+ s\)$/,''),[b0,t1]=t0.includes(': ')?t0.split(': '):['',t0],mo=/^Monthly (\d+)/.exec(r.t),br=mo?'Growing Pains':(ABR[b0]||b0),ti=ATT[t1]||t1;
  return ad(br?'Ad · '+br:'Ad',ti.replace(/(.{18,}?) /g,'$1<br>'),BR[i%5],SHP[i%5],Math.round(r.dur),br,mo?+mo[1]%7:0,'c/'+r.id)});
-$('#fd').innerHTML=grey("Another brand's post",1)+ADL.join(G3())+`<div class=run id=run><div class=end><span>Keep scrolling</span><i class=ar></i></div></div>`;
+$('#fd').innerHTML=grey("Another brand's post",2)+ADL.join(G3())+`<div class=run id=run><div class=end><span>Keep scrolling</span><i class=ar></i></div></div>`;
 coach({gone:1,t:3000,d:[[['Scroll'],'try to scroll past'],[['Click'],'watch it big'],[['Scroll ↑'],'back']],p:[[['Swipe ↑'],'try to scroll past'],[['Tap'],'watch it big']]});
 const DOOR=door('music','Keep scrolling');let dv=0,dA=0,touched=false;
 const EL=[...document.querySelectorAll('.post.ad')];EL.forEach((el,i)=>{AD[i].v=el.querySelector('.av');if(AD[i].v){vbind(AD[i].v);AD[i].v.loop=true}});
@@ -163,7 +165,7 @@ function bigOf(el){const r=el.getBoundingClientRect(),W=innerWidth,H=innerHeight
 function setT(el,fx,fy,fs,ms,op){ms=ms&&Math.round(ms*.68);el.style.transition=ms?`transform ${ms}ms cubic-bezier(.2,.8,.2,1),opacity ${Math.round(ms*.7)}ms`:'none';
  el.style.transform=`translate(${fx}px,${fy}px) scale(${fs})`;if(op!=null)el.style.opacity=op}
 function fillInf(i){const a=AD[i];
- inf.innerHTML=`<small>${a.tag}</small><b>${a.title.replace('<br>',' ')}</b><span>${a.brand?a.brand+'<br>':''}0:${String(a.len).padStart(2,'0')} · ${i+1} of ${EL.length}</span>`
+ inf.innerHTML=`<small>${a.tag}</small><b>${a.title.replace('<br>',' ')}</b><span>${a.brand?a.brand+'<br>':''}${mss(a.len)} · ${i+1} of ${EL.length}</span>`
   +(a.ser?`<div class=ser>${Array.from({length:6},(_,k)=>`<i${k===a.ser-1?' class=on':''}></i>`).join('')}</div>`:'')
   +`<button class="sb${SND?' on':''}">Sound · ${SND?'on':'off'}</button>`;
  inf.querySelector('.sb').onclick=e=>{e.stopPropagation();setSnd(!SND);fillInf(FO)};
@@ -231,7 +233,7 @@ function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;
   let lt=Math.min(k,a.len);if(a.v){if(hold){if(!a.v.paused)a.v.pause()}else if(k>0&&a.v.paused)vplay(a.v);lt=Math.min(a.v.currentTime,a.len)}
   else if(k>=a.len)a.t=.6;   // placeholder reels loop too
   el.querySelector('.pg').style.width=(lt/a.len*100)+'%';el.querySelector('.tl').style.setProperty('--k',(lt/a.len).toFixed(3));
-  el.querySelector('.tm').textContent=`0:${String(Math.floor(lt)).padStart(2,'0')} / 0:${String(a.len).padStart(2,'0')}`;
+  el.querySelector('.tm').textContent=`${mss(lt)} / ${mss(a.len)}`;
   }
  AD.forEach((a,i)=>{if(a.v&&i!==live&&(!a.v.paused||a.v.currentTime>0)){a.v.pause();a.v.currentTime=0}});             // it ended: the feed slides to the next one
  {const r=$('#run').getBoundingClientRect(),H=innerHeight;dv=clamp((H*.4-r.top)/(r.height-H*.64),0,1);DOOR.set(dv>.004?dv:0)}

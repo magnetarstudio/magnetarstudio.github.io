@@ -87,7 +87,7 @@ h3{font-size:19px;font-weight:700;margin-bottom:6px}
  section{padding:48px 0}.hero{padding:48px 0 44px}
  .brief{padding:18px}.brief .row{grid-template-columns:1fr}
  .brief .send .btn{flex:1 1 100%}
- .hd{padding:10px 16px}.cta{padding:9px 12px;font-size:10px;letter-spacing:.14em}
+ .hd{padding:calc(16px + env(safe-area-inset-top)) 16px 12px}.cta{padding:9px 12px;font-size:10px;letter-spacing:.14em}:lang(ar) .cta{padding:10px 15px;line-height:1.25}   /* V2 2026-12-06: more air above the top button (it read as cut at the screen edge) */
  .lg span{display:none}
  main{padding:0 16px}
 }
