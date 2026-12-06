@@ -22,7 +22,7 @@
  'Skip':'تخطَّ','go in':'ادخل','other worlds':'عوالم ثانية','Swipe ↑':'اسحب ↑','Swipe ← →':'اسحب ← →','Go in':'ادخل','Other worlds':'عوالم ثانية','Scroll ↓':'انزل ↓','Next ↓':'التالي ↓','‹ Back':'‹ رجوع','back':'رجوع','close':'إغلاق',
  // feed intro + lockup
  'Click · sound on':'اضغط · مع الصوت','TAKE THE TOUR':'خذ الجولة','1:30 · RECOMMENDED':'١:٣٠ · ننصحك فيها','8 FILMS · RECOMMENDED':'٨ أفلام · ننصحك فيها','EXPLORE ON YOUR OWN':'تجوّل بنفسك',
- 'THE WORLDS':'العوالم','Just tell me what you do →':'قول لي وش تسوّون ←','Scroll ↓ tour · Esc worlds':'انزل ↓ للجولة · Esc للعوالم',
+ 'THE WORLDS':'العوالم','Just tell me what you do →':'قول لي وش تسوّون ←','Just tell me what you do':'قول لنا وش تسوّون','Send →':'أرسل ←','50 films for Andalusia Hospital · monthly video partner of 8X CRM':'٥٠ فيلم لمستشفى أندلسية · شريك الفيديو الشهري لـ 8X CRM','Serving Saudi Arabia, the UAE and the Gulf':'نخدم السعودية والإمارات والخليج','or email us':'أو راسلنا بالإيميل','عيادات ومستشفيات · Clinics':'عيادات ومستشفيات','متاجر أونلاين · Online stores':'متاجر أونلاين','وكالات · Agencies':'وكالات','Scroll ↓ tour · Esc worlds':'انزل ↓ للجولة · Esc للعوالم',
  'Hold me.':'اضغط مطوّل.','Keep holding.':'خلك ضاغط.','Almost.':'قرّبنا.','All in.':'يلا.',
  'Press and hold, or scroll down · the work comes in':'اضغط مطوّل أو انزل · الشغل يجيك','Touch and hold · the work comes in':'المس مطوّل · الشغل يجيك',
  'The worlds are made for a standing phone':'العوالم مصممة للجوال وهو واقف','Turn your phone upright':'وقّف جوالك',
