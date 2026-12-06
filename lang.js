@@ -28,7 +28,7 @@
  'The worlds are made for a standing phone':'العوالم مصممة للجوال وهو واقف','Turn your phone upright':'وقّف جوالك',
  'The work · 144 films · 18 designs':'الشغل · ١٤٤ فيلم · ١٨ تصميم',
  // hub: worlds
- 'AI Films':'أفلام AI','Real Shoots':'تصوير حقيقي','From $600':'من 600 دولار','Social design':'تصاميم سوشيال','Motion and product explainers':'موشن وشرح منتجات','Music videos':'فيديوهات موسيقى','designs, Arabic and English · sorted by the idea':'تصميم، عربي وإنجليزي · مرتبة حسب الفكرة','AI video for Gulf clinics, online stores and agencies. Free 10-second sample for qualified brands.':'فيديو AI لعيادات ومتاجر الخليج والوكالات. عينة ١٠ ثواني مجانية للبراندات المؤهلة.','Clinics and hospitals — 50 films':'عيادات ومستشفيات — ٥٠ فيلماً','The Doctors alone is 29 films. Anesthesia, hospital documentaries, smile stories and doctor interviews make the rest. Shot and cut for hospitals and clinics in Egypt.':'مسلسل The Doctors وحده ٢٩ فيلماً. والباقي تخدير، وأفلام وثائقية عن المستشفيات، وقصص ابتسامة، ومقابلات أطباء. صوّرناها وسوّينا مونتاجها لمستشفيات وعيادات في مصر.','Ads':'إعلانات','Music Videos':'كليبات','Motion':'موشن','Graphic Design':'جرافيك ديزاين',
+ 'AI Films':'أفلام AI','Real Shoots':'تصوير حقيقي','From $600':'من 600 دولار','By industry':'حسب المجال','The tour':'الجولة','Social design':'تصاميم سوشيال','Motion and product explainers':'موشن وشرح منتجات','Music videos':'فيديوهات موسيقى','designs, Arabic and English · sorted by the idea':'تصميم، عربي وإنجليزي · مرتبة حسب الفكرة','AI video for Gulf clinics, online stores and agencies. Free 10-second sample for qualified brands.':'فيديو AI لعيادات ومتاجر الخليج والوكالات. عينة ١٠ ثواني مجانية للبراندات المؤهلة.','Clinics and hospitals — 50 films':'عيادات ومستشفيات — ٥٠ فيلماً','The Doctors alone is 29 films. Anesthesia, hospital documentaries, smile stories and doctor interviews make the rest. Shot and cut for hospitals and clinics in Egypt.':'مسلسل The Doctors وحده ٢٩ فيلماً. والباقي تخدير، وأفلام وثائقية عن المستشفيات، وقصص ابتسامة، ومقابلات أطباء. صوّرناها وسوّينا مونتاجها لمستشفيات وعيادات في مصر.','Ads':'إعلانات','Music Videos':'كليبات','Motion':'موشن','Graphic Design':'جرافيك ديزاين',
  'stories made with AI':'قصص مصنوعة بالـAI','shot & cut · testimonials':'تصوير ومونتاج · آراء العملاء','products · brands':'منتجات · براندات','songs · music videos':'أغاني · كليبات',
  'Films and series made with AI. Every shot is drawn in pencil first.':'أفلام ومسلسلات مصنوعة بالـAI. كل لقطة نرسمها بالقلم أول.',
  'Doctors, founders and clients on camera. Shot, cut and captioned under one roof.':'دكاترة ومؤسسين وعملاء قدّام الكاميرا. تصوير ومونتاج وكابشن تحت سقف واحد.',
@@ -135,7 +135,7 @@
    [/^to (open|watch|play) (.+?)( ·)?$/,function(m,v,t,d){return {open:'تفتح ',watch:'تشوف ',play:'تشغّل '}[v]+t+(d||'')}],
    [/^(\d+) designs?$/,function(m,n){return plu(n,'تصاميم','تصميم')}],[/^(\d+) music videos?$/,function(m,n){return plu(n,'كليبات','كليب')}],
    [/^(\d+) films · (\d+) series$/,function(m,a,b){return plu(a,'أفلام','فيلم')+' · '+plu(b,'مسلسلات','مسلسل')}],
-   [/^Cut (\d+) of (\d+)$/,'كت $1 من $2'],[/^(.+?) · (\d+) of (\d+)$/,'$1 · $2 من $3'],
+   [/^Cut (\d+) of (\d+)$/,'كت $1 من $2'],[/^(.+?) · (\d+) of (\d+) · (.+)$/,'$1 · $2 من $3 · $4'],[/^Shot (\d+)$/,'لقطة $1'],[/^Cut (\d+) · (.+)$/,'كت $1 · $2'],[/^(.+?) · (\d+) of (\d+)$/,'$1 · $2 من $3'],
    [/^of (\d+)( ·)?$/,'من $1$2'],
    [/^(\d+:\d\d) · (\d+) cuts$/,'$1 · $2 كت'],
    [/^(\d+) · (\d+:\d\d) · swipe ← →$/,'$1 · $2 · اسحب ← →']
@@ -169,7 +169,7 @@
     while(n=w.nextNode()){var p=n.parentNode;if(!p||/^(SCRIPT|STYLE)$/.test(p.nodeName)||(TPL&&p.nodeType!==1))continue;var s=n.nodeValue.trim().replace(/\s+/g,' ');if(s&&/[A-Za-z]/.test(s)&&tr(s)!=null)todo.push(n)}
     todo.forEach(function(n){var s=n.nodeValue,t=s.trim(),a=s.replace(t,tr(t.replace(/\s+/g,' ')));keep(n.parentNode);if(!TPL)RT.push([n,s,a]);n.nodeValue=a;mark(n.parentNode)});
     // 3) attributes
-    ATTR.forEach(function(a){var l=root.querySelectorAll?[].slice.call(root.querySelectorAll('['+a+']')):[];if(root.nodeType===1&&root.hasAttribute(a))l.push(root);for(var j=0;j<l.length;j++){var x=l[j].getAttribute(a);if(D[x]!=null){if(TPL){if(!l[j].hasAttribute('data-mga'))l[j].setAttribute('data-mga',a+'\u0001'+x)}else RA.push([l[j],a,x,D[x]]);l[j].setAttribute(a,D[x])}}});
+    ATTR.forEach(function(a){var l=root.querySelectorAll?[].slice.call(root.querySelectorAll('['+a+']')):[];if(root.nodeType===1&&root.hasAttribute(a))l.push(root);for(var j=0;j<l.length;j++){var x=l[j].getAttribute(a),y=x&&/[A-Za-z]/.test(x)?tr(x):null;if(y!=null){if(TPL){if(!l[j].hasAttribute('data-mga'))l[j].setAttribute('data-mga',a+'\u0001'+x)}else RA.push([l[j],a,x,y]);l[j].setAttribute(a,y)}}});
   }
   // translate an HTML string before the page inserts it (the English is kept in data-mgo for the way back)
   window.mgT=function(html){if(!AR)return html;var t=document.createElement('template');t.innerHTML=html;var w=H[key(t.content.textContent)];
