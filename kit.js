@@ -305,14 +305,26 @@ if(!IN)addEventListener('DOMContentLoaded',()=>{const t=document.createElement('
  #vc .sk i{position:absolute;top:6px;width:2px;height:10px;margin-left:-1px;background:rgba(143,180,217,.85)}
  #vc .sk:hover:before,#vc .sk:hover u{top:8px;height:6px}#vc .sk:hover u:after{top:-4px}
  #vc .sk b{position:absolute;bottom:24px;transform:translateX(-50%);font-weight:400;font-size:12px;background:#170805;padding:4px 8px;border-radius:6px;opacity:0;pointer-events:none}
- #vc .sk:hover b{opacity:1}#vc.nar .bk,#vc.nar .fw{display:none}`;
+ #vc .sk:hover b{opacity:1}#vc.nar .bk,#vc.nar .fw{display:none}
+ #vc .vo{position:relative;width:70px;height:36px;margin:0 6px 0 2px;cursor:pointer;touch-action:none}#vc.sm .vo{width:48px;margin:0 4px 0 0}#vc.sm button{min-width:32px;padding:0 5px}#vc.nar .vo{width:40px}#vc.nov .vo{display:none}
+ #vc .vo:before{content:'';position:absolute;left:0;right:0;top:16px;height:4px;background:rgba(244,238,230,.32);border-radius:4px}
+ #vc .vo u{position:absolute;left:0;top:16px;height:4px;background:#F4EEE6;width:100%;border-radius:4px}
+ #vc .vo u:after{content:'';position:absolute;right:-6px;top:-4px;width:12px;height:12px;border-radius:50%;background:#F4EEE6}
+ #vc .vo:hover u,#vc .vo:hover u:after{background:#FF9F1C}`;
  const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
  const el=document.createElement('div');el.id='vc';el.setAttribute('data-noswipe','');
- el.innerHTML='<button class=pp aria-label="Play or pause">❚❚</button><button class=bk aria-label="Back 10 seconds">−10</button><button class=fw aria-label="Forward 10 seconds">+10</button><span class=t>0:00</span><div class=sk><u></u><b>0:00</b></div><span class="t d">0:00</span><button class=mu aria-label="Sound">♪</button><button class=fs aria-label="Full screen">⤢</button>';
+ el.innerHTML='<button class=pp aria-label="Play or pause">❚❚</button><button class=bk aria-label="Back 10 seconds">−10</button><button class=fw aria-label="Forward 10 seconds">+10</button><span class=t>0:00</span><div class=sk><u></u><b>0:00</b></div><span class="t d">0:00</span><button class=mu aria-label="Sound">♪</button><div class=vo role=slider aria-label="Volume"><u></u></div><button class=fs aria-label="Full screen">⤢</button>';
  ['pointerdown','pointerup','click','dblclick','touchstart','touchend','wheel'].forEach(n=>el.addEventListener(n,e=>e.stopPropagation(),{passive:n!=='wheel'&&n!=='click'}));
  addEventListener('DOMContentLoaded',()=>document.body.appendChild(el));if(document.body)document.body.appendChild(el);
  const q=s=>el.querySelector(s),sk=q('.sk'),fmt=t=>{t=Math.max(0,t||0);return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')};
  let v=null,mk='',drag=false,lastMove=performance.now();
+ // volume: one level for every video (kept between pages); phones that lock volume (iOS) keep only the sound button
+ const VOK=(()=>{try{const a=document.createElement('audio');a.volume=.5;return a.volume===.5}catch(e){return false}})();if(!VOK)el.classList.add('nov');
+ let VOL=+(localStorage.getItem('mgvol')||1);if(!(VOL>=0&&VOL<=1))VOL=1;let vdrag=false;const vo=q('.vo');
+ function setVol(e){const r=vo.getBoundingClientRect();VOL=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));if(VOL<.04)VOL=0;try{localStorage.setItem('mgvol',VOL)}catch(_){}
+  if(v){v.volume=VOL;if(VOL>0&&v.muted)v.muted=false;if(VOL===0)v.muted=true}}
+ vo.addEventListener('pointerdown',e=>{vdrag=true;vo.setPointerCapture(e.pointerId);setVol(e)});vo.addEventListener('pointermove',e=>{if(vdrag)setVol(e)});
+ vo.addEventListener('pointerup',()=>vdrag=false);vo.addEventListener('pointercancel',()=>vdrag=false);
  function pick(){let best=null,ba=0;const A=innerWidth*innerHeight;
   document.querySelectorAll('video').forEach(x=>{if(!x.isConnected||!(x.currentSrc||x.src))return;const r=x.getBoundingClientRect(),w=Math.min(r.right,innerWidth)-Math.max(r.left,0),h=Math.min(r.bottom,innerHeight)-Math.max(r.top,0);
    if(w<=0||h<=0)return;const cs=getComputedStyle(x);if(cs.visibility==='hidden'||+cs.opacity<.5)return;const a=w*h;if(a>ba){ba=a;best=x}});
@@ -323,14 +335,14 @@ if(!IN)addEventListener('DOMContentLoaded',()=>{const t=document.createElement('
  sk.addEventListener('pointerup',()=>drag=false);
  q('.pp').onclick=()=>{if(!v)return;v.paused?(window.vplay?vplay(v):v.play()):v.pause()};
  q('.bk').onclick=()=>{if(v)v.currentTime=Math.max(0,v.currentTime-10)};q('.fw').onclick=()=>{if(v&&v.duration)v.currentTime=Math.min(v.duration-.05,v.currentTime+10)};
- q('.mu').onclick=()=>{if(v)v.muted=!v.muted};
+ q('.mu').onclick=()=>{if(!v)return;v.muted=!v.muted;if(!v.muted&&VOL===0){VOL=.6;v.volume=VOL}};
  q('.fs').onclick=()=>{if(!v)return;if(document.fullscreenElement)document.exitFullscreen();else(v.requestFullscreen||v.webkitRequestFullscreen||(()=>{})).call(v)};
  addEventListener('pointermove',()=>lastMove=performance.now(),{passive:true});
- setInterval(()=>{const n=pick();if(n!==v){v=n;mk='';lastMove=performance.now()}
+ setInterval(()=>{const n=pick();if(n!==v){v=n;mk='';lastMove=performance.now();if(v&&VOK)v.volume=VOL}
   if(!v){el.classList.remove('on');return}
   const r=v.getBoundingClientRect(),L=Math.max(0,r.left),R=Math.min(innerWidth,r.right),B=Math.min(innerHeight,r.bottom);
-  el.classList.toggle('nar',R-L<290);Object.assign(el.style,{left:L+'px',width:(R-L)+'px',top:(B-el.offsetHeight)+'px'});
-  const show=v.paused||drag||el.matches(':hover')||performance.now()-lastMove<2600;el.classList.toggle('on',show);
+  el.classList.toggle('nar',R-L<290);el.classList.toggle('sm',R-L<420);Object.assign(el.style,{left:L+'px',width:(R-L)+'px',top:(B-el.offsetHeight)+'px'});
+  const show=v.paused||drag||vdrag||el.matches(':hover')||performance.now()-lastMove<2600;el.classList.toggle('on',show);
   const D=v.duration||0;q('.sk u').style.width=(D?v.currentTime/D*100:0)+'%';q('.t').textContent=fmt(v.currentTime);q('.d').textContent=fmt(D);
-  q('.pp').textContent=v.paused?'▶':'❚❚';q('.mu').style.opacity=v.muted?.55:'';
+  q('.pp').textContent=v.paused?'▶':'❚❚';q('.mu').style.opacity=v.muted?.55:'';q('.vo u').style.width=(v.muted?0:v.volume)*100+'%';
   const m=v.dataset.marks||'';if(m!==mk&&D){mk=m;sk.querySelectorAll('i').forEach(x=>x.remove());m.split(',').filter(Boolean).forEach(t=>{const i=document.createElement('i');i.style.left=(+t/D*100)+'%';sk.appendChild(i)})}},120)})();
