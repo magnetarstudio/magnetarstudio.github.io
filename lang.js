@@ -22,13 +22,13 @@
  'Skip':'تخطَّ','go in':'ادخل','other worlds':'عوالم ثانية','Swipe ↑':'اسحب ↑','Swipe ← →':'اسحب ← →','Go in':'ادخل','Other worlds':'عوالم ثانية','Scroll ↓':'انزل ↓','Next ↓':'التالي ↓','‹ Back':'‹ رجوع','back':'رجوع','close':'إغلاق',
  // feed intro + lockup
  'Click · sound on':'اضغط · مع الصوت','TAKE THE TOUR':'خذ الجولة','1:30 · RECOMMENDED':'١:٣٠ · ننصحك فيها','8 FILMS · RECOMMENDED':'٨ أفلام · ننصحك فيها','EXPLORE ON YOUR OWN':'تجوّل بنفسك',
- 'THE WORLDS':'العوالم','Just tell me what you do →':'قول لي وش تسوّون ←','Just tell me what you do':'قول لنا وش تسوّون','Send →':'أرسل ←','50 films for Andalusia Hospital · monthly video partner of 8X CRM':'٥٠ فيلم لمستشفى أندلسية · شريك الفيديو الشهري لـ 8X CRM','Serving Saudi Arabia, the UAE and the Gulf':'نخدم السعودية والإمارات والخليج','or email us':'أو راسلنا بالإيميل','عيادات ومستشفيات · Clinics':'عيادات ومستشفيات','متاجر أونلاين · Online stores':'متاجر أونلاين','وكالات · Agencies':'وكالات','Scroll ↓ tour · Esc worlds':'انزل ↓ للجولة · Esc للعوالم',
+ 'THE WORLDS':'العوالم','Just tell me what you do →':'قول لي وش تسوّون ←','Just tell me what you do':'قول لنا وش تسوّون','Send →':'أرسل ←','50 films for Andalusia Hospital · monthly video partner of 8X CRM':'٥٠ فيلم لمستشفى أندلسية · شريك الفيديو الشهري لـ 8X CRM','or email us':'أو راسلنا بالإيميل','عيادات ومستشفيات · Clinics':'عيادات ومستشفيات','متاجر أونلاين · Online stores':'متاجر أونلاين','وكالات · Agencies':'وكالات','Scroll ↓ tour · Esc worlds':'انزل ↓ للجولة · Esc للعوالم',
  'Hold me.':'اضغط مطوّل.','Keep holding.':'خلك ضاغط.','Almost.':'قرّبنا.','All in.':'يلا.',
  'Press and hold, or scroll down · the work comes in':'اضغط مطوّل أو انزل · الشغل يجيك','Touch and hold · the work comes in':'المس مطوّل · الشغل يجيك',
  'The worlds are made for a standing phone':'العوالم مصممة للجوال وهو واقف','Turn your phone upright':'وقّف جوالك',
  'The work · 144 films · 18 designs':'الشغل · ١٤٤ فيلم · ١٨ تصميم',
  // hub: worlds
- 'AI Films':'أفلام AI','Real Shoots':'تصوير حقيقي','From $600':'من 600 دولار','By industry':'حسب المجال','The tour':'الجولة','Social design':'تصاميم سوشيال','Motion and product explainers':'موشن وشرح منتجات','Music videos':'فيديوهات موسيقى','designs, Arabic and English · sorted by the idea':'تصميم، عربي وإنجليزي · مرتبة حسب الفكرة','AI video for Gulf clinics, online stores and agencies. Free 10-second sample for qualified brands.':'فيديو AI لعيادات ومتاجر الخليج والوكالات. عينة ١٠ ثواني مجانية للبراندات المؤهلة.','Clinics and hospitals — 50 films':'عيادات ومستشفيات — ٥٠ فيلماً','The Doctors alone is 29 films. Anesthesia, hospital documentaries, smile stories and doctor interviews make the rest. Shot and cut for hospitals and clinics in Egypt.':'مسلسل The Doctors وحده ٢٩ فيلماً. والباقي تخدير، وأفلام وثائقية عن المستشفيات، وقصص ابتسامة، ومقابلات أطباء. صوّرناها وسوّينا مونتاجها لمستشفيات وعيادات في مصر.','Ads':'إعلانات','Music Videos':'كليبات','Motion':'موشن','Graphic Design':'جرافيك ديزاين',
+ 'AI Films':'أفلام AI','Real Shoots':'تصوير حقيقي','By industry':'حسب المجال','The tour':'الجولة','Social design':'تصاميم سوشيال','Motion and product explainers':'موشن وشرح منتجات','Music videos':'فيديوهات موسيقى','designs, Arabic and English · sorted by the idea':'تصميم، عربي وإنجليزي · مرتبة حسب الفكرة','A video studio for brands.':'استوديو فيديو للبراندات.','Clinics and hospitals — 50 films':'عيادات ومستشفيات — ٥٠ فيلماً','The Doctors alone is 29 films. Anesthesia, hospital documentaries, smile stories and doctor interviews make the rest. Shot and cut for hospitals and clinics.':'مسلسل The Doctors وحده ٢٩ فيلماً. والباقي تخدير، وأفلام وثائقية عن المستشفيات، وقصص ابتسامة، ومقابلات أطباء. صوّرناها وسوّينا مونتاجها لمستشفيات وعيادات.','Ads':'إعلانات','Music Videos':'كليبات','Motion':'موشن','Graphic Design':'جرافيك ديزاين',
  'stories made with AI':'قصص مصنوعة بالـAI','shot & cut · testimonials':'تصوير ومونتاج · آراء العملاء','products · brands':'منتجات · براندات','songs · music videos':'أغاني · كليبات',
  'Films and series made with AI. Every shot is drawn in pencil first.':'أفلام ومسلسلات مصنوعة بالـAI. كل لقطة نرسمها بالقلم أول.',
  'Doctors, founders and clients on camera. Shot, cut and captioned under one roof.':'دكاترة ومؤسسين وعملاء قدّام الكاميرا. تصوير ومونتاج وكابشن تحت سقف واحد.',
@@ -41,21 +41,21 @@
  '01 Package':'٠١ الباقة','02 Brief':'٠٢ البريف','03 Send':'٠٣ الإرسال',
  'Start a project · 01 of 03':'ابدأ مشروعك · ٠١ من ٠٣','Start a project · 02 of 03':'ابدأ مشروعك · ٠٢ من ٠٣','Start a project · 03 of 03':'ابدأ مشروعك · ٠٣ من ٠٣',
  'Most people start here':'أغلب الناس يبدون من هنا','Not sure yet? Tell us the idea.':'لسه محتار؟ قول لنا الفكرة.',
- "We'll suggest the right package and one fixed price.":'نقترح عليك الباقة المناسبة وسعر واحد ثابت.','Talk it through':'نتكلم فيها',
+ "We'll suggest the right package and one clear price.":'نقترح عليك الباقة المناسبة وسعر واحد واضح.','Talk it through':'نتكلم فيها',
  'One video that does one job.':'فيديو واحد يسوّي شغلة وحدة.','A short film people watch to the end.':'فيلم قصير الناس تكمله للآخر.','A new video every week.':'فيديو جديد كل أسبوع.',
  'Up to 30 seconds':'حتى ٣٠ ثانية','One idea, written before anything is made':'فكرة وحدة، مكتوبة قبل أي تنفيذ','Motion, AI or a real shoot':'موشن أو AI أو تصوير حقيقي',
  'Sound made for this video':'صوت مصمم لهذا الفيديو','9:16 and 16:9':'9:16 و 16:9','Ready in about 7 days':'جاهز خلال ٧ أيام تقريباً',
  'Up to 90 seconds':'حتى ٩٠ ثانية','Script, then every shot drawn in pencil':'سكريبت، وبعدين كل لقطة مرسومة بالقلم','The same faces from shot to shot':'نفس الوجوه من لقطة للثانية',
  'Sound design and full mix':'ساوند ديزاين وميكس كامل','Ready in about 14 days':'جاهز خلال ١٤ يوم تقريباً',
- '4 videos a month':'٤ فيديوهات بالشهر','One plan, written with you':'خطة وحدة، نكتبها معك','One look across all four':'نفس الستايل في الأربعة',
- 'Your slot held every week':'موعدك محجوز كل أسبوع','Three months to start':'نبدأ بـ ٣ شهور','First video within 7 days':'أول فيديو خلال ٧ أيام',
- 'Most asked':'الأكثر طلباً','Starting from':'يبدأ من','per video':'للفيديو','per film':'للفيلم','per month':'بالشهر',
+ 'Four short videos of up to 30 seconds a month':'أربعة فيديوهات قصيرة حتى ٣٠ ثانية بالشهر','One plan, written with you':'خطة وحدة، نكتبها معك','One look across all four':'نفس الستايل في الأربعة',
+ 'Your slot held every week':'موعدك محجوز كل أسبوع','Three-month minimum':'الحد الأدنى ٣ شهور','First video within 7 days':'أول فيديو خلال ٧ أيام',
+ 'Most asked':'الأكثر طلباً','per video':'للفيديو','per film':'للفيلم','per month':'بالشهر',
  'Sound designed, not just a track':'ساوند ديزاين، مو بس موسيقى','Two rounds of changes':'جولتين تعديل','You own the final files':'الملفات النهائية ملكك','Half to start, half on delivery':'نص بالبداية، ونص عند التسليم',
  'What is it for?':'وش نوعه؟','AI film':'فيلم AI','Real shoot':'تصوير حقيقي','Ad':'إعلان','Music video':'كليب','Graphic design':'جرافيك ديزاين','Not sure yet':'لسه مو متأكد',
  'How long?':'كم مدته؟','Under 30 sec':'أقل من ٣٠ ثانية','30 to 60 sec':'٣٠ إلى ٦٠ ثانية','1 to 3 min':'١ إلى ٣ دقايق','Not sure':'مو متأكد',
  'When?':'متى؟','This week':'هالأسبوع','This month':'هالشهر','Next month':'الشهر الجاي','No rush':'مو مستعجل',
  'pick any':'اختر اللي يناسبك','pick at least one':'اختر واحد على الأقل','Your brief':'البريف حقك','Copy brief':'انسخ البريف',
- 'We reply within one working day with ideas and one fixed price. Your brief stays between us.':'نرد خلال يوم عمل واحد بأفكار وسعر واحد ثابت. البريف حقك يظل بيننا.',
+ 'We reply within one working day with ideas and one clear price. Your brief stays between us.':'نرد خلال يوم عمل واحد بأفكار وسعر واحد واضح. البريف حقك يظل بيننا.',
  'Send on WhatsApp':'أرسل على واتساب','Email':'إيميل','Call us':'اتصل فينا','fastest reply · +20 101 563 5673':'أسرع رد · +20 101 563 5673',
  'talk it through ·':'نتكلم فيها ·','or pick a package ·':'أو اختر باقة ·','choose ·':'تنقّل ·','pick ·':'اختر ·','next ·':'التالي ·','to type ·':'للكتابة ·',
  // attributes
@@ -97,12 +97,12 @@
  '· Letters that carry the idea':'· حروف تشيل الفكرة','· The launch beat':'· لحظة الإطلاق','· The sales piece':'· التصميم اللي يبيع','· Told across four slides':'· تنحكي على أربع سلايدات',
  'Swipe ← → songs · swipe ↓ shelf':'اسحب ← → الأغاني · اسحب ↓ الرف',
  'Every cut, on the beat':'كل كت على الإيقاع','· Space to play':'· المسافة للتشغيل','· Tap to play':'· اضغط للتشغيل','The eight shots':'اللقطات الثمان','The pencil storyboard':'الستوري بورد بالقلم',
- 'Hajj song · Labbaik Rabbi':'أغنية حج · لبيك ربي','National song · Saudi Founding Day':'أغنية وطنية · يوم التأسيس السعودي','National song · Saudi National Day':'أغنية وطنية · اليوم الوطني السعودي',
+ 'Hajj song · Labbaik Rabbi':'أغنية حج · لبيك ربي','National song · Founding Day':'أغنية وطنية · يوم التأسيس','National song · National Day':'أغنية وطنية · اليوم الوطني',
  'Tap a cut to play it ·':'اضغط على كت يشتغل ·','Scroll ↓ to play':'انزل ↓ للتشغيل','Swipe ↑ to play':'اسحب ↑ للتشغيل',
  'Swipe':'اسحب','try to scroll past':'حاول تتعدّاه','watch it big':'شوفه كبير','flip the records':'قلّب الأسطوانات','on the beat':'على الإيقاع',
  'Drag ← →':'اسحب ← →','Keep swiping · next world':'كمّل سحب · العالم اللي بعده','Keep swiping':'كمّل سحب','a title':'على عنوان','scrub the film':'قدّم الفيلم','a design · pull down: all the worlds':'تصميم · اسحب لتحت: كل العوالم','next idea':'الفكرة اللي بعدها','open a design':'افتح تصميم','SWIPE UP':'اسحب لفوق',
  // tour
- 'Your ad gets one second.':'إعلانك له ثانية وحدة.','Eight films. You’re driving.':'ثمان أفلام. وأنت اللي تسوق.','One film from $600 · 50% to start':'الفيلم من 600 دولار · 50% بالبداية',
+ 'Your ad gets one second.':'إعلانك له ثانية وحدة.','Eight films. You’re driving.':'ثمان أفلام. وأنت اللي تسوق.','One film $600 · 50% to start':'الفيلم 600 دولار · 50% بالبداية',
  'VIEWS · INSTAGRAM':'مشاهدة · إنستقرام','FRAMES':'فريمات','BOARD':'البورد','BEFORE':'قبل','SOUND':'الصوت','SOUND OFF':'الصوت مقفول','SCROLL':'انزل'
   };
   var H={
@@ -111,7 +111,7 @@
  'AIFilms':'<b>أفلام</b> AI','RealShoots':'<b>تصوير</b> حقيقي','Ads':'<b>إعلانات</b>','MusicVideos':'<b>كليبات</b>','Motion':'<b>موشن</b>','GraphicDesign':'<b>جرافيك</b> ديزاين',
  'P:Videosthatpull.':'<i>فيديوهات</i> <b><i>تشدّ.</i></b>',
  'P:Onafeed,avideogetstwoseconds.Wemaketheonespeoplestopfor.':'<i>على الفيد، الفيديو له ثانيتين بس.</i><br><i>نسوّي الفيديو اللي <b>يوقّف الناس.</b></i>',
- 'Onefixedprice,agreedfirst.':'سعر واحد ثابت، <b>نتفق عليه أول.</b>','Telluswhatyouneed.':'قول لنا <b>وش تحتاج.</b>','Senditinonego.':'أرسله <b>مرة وحدة.</b>',
+ 'Oneclearprice,agreedfirst.':'سعر واحد واضح، <b>نتفق عليه أول.</b>','Telluswhatyouneed.':'قول لنا <b>وش تحتاج.</b>','Senditinonego.':'أرسله <b>مرة وحدة.</b>',
  // ---- worlds + tour ----
  '.tg:Videosthatpull.':'فيديوهات <b>تشدّ</b>.',
  'Yoursong.Ourpicture.':'أغنيتك.<br>والصورة <b>علينا.</b>',
@@ -175,7 +175,7 @@
   window.mgT=function(html){if(!AR)return html;var t=document.createElement('template');t.innerHTML=html;var w=H[key(t.content.textContent)];
     if(w!=null&&/[A-Za-z]/.test(html)){MG.push(html);return '<span class="t-ar" dir="rtl" data-mgw data-mgo="'+(MG.length-1)+'">'+w+'</span>'}
     TPL=true;try{run(t.content)}finally{TPL=false}var d=document.createElement('div');d.appendChild(t.content);return d.innerHTML};
-  var ff=document.createElement('style');ff.textContent='@font-face{font-family:"Hazm";font-style:normal;font-weight:300 700;font-display:swap;src:url('+BASE+'fonts/hazm-ar.woff2) format("woff2");unicode-range:U+0600-06FF,U+200C-200F}.mglang{cursor:pointer}.mgfrom{text-decoration:none;white-space:nowrap;cursor:pointer;color:var(--tu,#FF9F1C)!important}.mgfrom.dot::after{content:" ·";color:var(--sub,#a99)}.mgfrom.dot[dir=rtl]::after{content:none}.mgfrom.dot[dir=rtl]::before{content:"·";color:var(--sub,#a99);margin-inline-end:.45em}'
+  var ff=document.createElement('style');ff.textContent='@font-face{font-family:"Hazm";font-style:normal;font-weight:300 700;font-display:swap;src:url('+BASE+'fonts/hazm-ar.woff2) format("woff2");unicode-range:U+0600-06FF,U+200C-200F}.mglang{cursor:pointer}'
    +'.t-ar,.t-ar *{font-family:Hazm,Outfit,system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;word-spacing:.22em}'
    +'html.mg-ar input,html.mg-ar textarea{font-family:Hazm,Outfit,system-ui,sans-serif}'
    // the Start a project panel is a form, not art: it reads right to left (the brief itself stays English for now)
@@ -223,10 +223,6 @@
   function fix(b,css){b.style.cssText+=';position:'+(css.pos||'fixed')+';z-index:'+(css.z||46)+';color:'+(css.c||'var(--ce,#f3e9dc)')+';font-size:10px;font-weight:500;padding:8px;line-height:1;opacity:.85';if(!b.style.fontFamily)b.style.fontFamily='Outfit,sans-serif'}
   function ensure(){
     var nav=document.querySelector('.top nav');if(nav&&!nav.querySelector('.mglang'))nav.insertBefore(mk(),nav.firstChild);
-    // one price line in the top bar of every world (reviewer list A1.2): "From $600" -> the prices page; on desktop it reads "From $600 · Prices"
-    if(nav&&!nav.querySelector('.mgfrom')){var pr=nav.querySelector('.pr'),m=document.createElement('a');m.className='mgfrom'+(pr?' dot':'');m.href='hire.html#prices';m.target='_top';m.setAttribute('data-noswipe','');m.textContent='From $600';
-      ['pointerdown','mousedown','touchstart','pointerup','mouseup','touchend','click'].forEach(function(k){m.addEventListener(k,function(e){e.stopPropagation()},{passive:true})});
-      nav.insertBefore(m,pr||nav.lastElementChild);if(window.MG_LANG==='ar'&&window.mgT)m.innerHTML=window.mgT(m.innerHTML)}
     var ct=document.querySelector('#ci .ctop');if(ct&&!ct.querySelector('.mglang')){var c=mk();c.style.marginLeft='22px';c.style.padding='8px';c.style.opacity='.8';ct.appendChild(c)}
     var fi=document.getElementById('fi');if(fi&&!fi.querySelector(':scope>.mglang')){var f=mk();fix(f,{z:31,pos:'absolute',c:'#F4EEE6'});fi.appendChild(f);var sk=fi.querySelector('.skip');(function pf(){if(!f.isConnected)return;var r=sk&&sk.getBoundingClientRect();if(r&&r.width){f.style.top=Math.round(r.top+(r.height-f.offsetHeight)/2)+'px';f.style.right=Math.round(innerWidth-r.left+10)+'px'}else{f.style.top='22px';f.style.right='26px'}setTimeout(pf,500)})()}
     var snd=document.getElementById('snd');if(snd&&document.getElementById('mark')&&!document.querySelector('.mglang.mgl-snd')){var b=mk();b.classList.add('mgl-snd');fix(b,{z:2000});

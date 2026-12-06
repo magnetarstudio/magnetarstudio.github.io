@@ -6,7 +6,7 @@
 <meta property="og:type" content="website"><meta property="og:url" content="https://magnetarstudio.github.io/music.html">
 <meta property="og:image" content="https://magnetarstudio.github.io/og-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel=stylesheet href="kit.css?v=45"><script src="lang.js?v=8"></script><script src="kit.js?v=45"></script><script src="media/v7.js"></script>
+<link rel=stylesheet href="kit.css?v=45"><script src="lang.js?v=9"></script><script src="kit.js?v=45"></script><script src="media/v7.js"></script>
 <style>
 /* MUSIC VIDEOS · SLEEVES. Gesture: FLIP with ← → (wheel, or swipe on a phone). Each music video is a record sleeve on a shelf.
    v6 grammar: point at a sleeve (or ← →) = its record slides out. Scroll ↓ / click / Enter = the video opens out of the disc, with the beat
@@ -95,7 +95,7 @@ body{--bg:#10201B;--ink:#EDE6D6;--chrome:#EDE6D6;--acc:#FF9F1C;touch-action:none
 document.body.insertAdjacentHTML('afterbegin',topbar('Music videos'));linkHome();
 coach({gone:1,t:3000,d:[[['Scroll ↓','click'],'play'],[['←','→'],'next song'],[['Scroll ↑'],'back']],p:[[['Swipe ← →'],'flip the records']]});
 // [title, line, colour, length, bpm]
-const S=[['Founding Day','National song · Saudi Founding Day','#2F5E4E','2:17',92,'mus1'],['National Day','National song · Saudi National Day','#3E5C76','1:36',83,'mus2'],['Labbaik','Hajj song · Labbaik Rabbi','#7A5A2E','2:24',136,'mus3']];   // only the real songs (add a row here when a new one is made)
+const S=[['Founding Day','National song · Founding Day','#2F5E4E','2:17',92,'mus1'],['National Day','National song · National Day','#3E5C76','1:36',83,'mus2'],['Labbaik','Hajj song · Labbaik Rabbi','#7A5A2E','2:24',136,'mus3']];   // only the real songs (add a row here when a new one is made)
 const BJ={};S.forEach(s=>{if(s[5])fetch(`media/${s[5]}.json`).then(r=>r.json()).then(j=>BJ[s[5]]=j).catch(()=>{})});   // real beats + cuts, measured from the song
 let MV=null,lastCut=-1;
 const N=S.length,PREV=14;$('#mvn').textContent=`${N} music video${N>1?'s':''}`;            // placeholders: each video plays 14 s, then the next record comes on (real videos play to the end)
