@@ -35,7 +35,7 @@ body{--bg:#2B0F08;--ink:#F4EEE6;--chrome:#F4EEE6;touch-action:none;user-select:n
 .hh h1{margin-top:10px;font-weight:300;font-size:34px;letter-spacing:-.01em}.hh h1 b{font-weight:600;color:#FF9F1C}
 #rg{position:absolute;left:0;top:0;pointer-events:none;z-index:3}
 /* V30 the worlds: a rail of big screens resting on the dot (born from it, pulled into it) */
-.pl{position:absolute;left:0;top:0;transform-origin:50% 100%;will-change:transform,opacity;cursor:pointer}
+.pl{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform,opacity;cursor:pointer}
 .pl .stk{position:relative;display:block;width:var(--cw);height:var(--ch)}
 .pl .b0{position:absolute;inset:0}
 .pl .pv{width:100%;height:100%;border-radius:10px;box-shadow:0 14px 26px rgba(0,0,0,.4)}
@@ -48,7 +48,7 @@ body{--bg:#2B0F08;--ink:#F4EEE6;--chrome:#F4EEE6;touch-action:none;user-select:n
 .pl .nm{position:absolute;left:0;bottom:calc(100% + 10px);white-space:nowrap;pointer-events:none;font-size:10px;font-weight:400;letter-spacing:.3em;text-transform:uppercase;opacity:.55;transition:opacity .3s}
 .pl.lit .nm{opacity:0}
 /* the front world's words, under the dot */
-#wn{position:absolute;left:0;right:0;top:calc(var(--py) + 46px);text-align:center;z-index:6;pointer-events:none;opacity:0}
+#wn{position:absolute;left:0;right:0;top:var(--wny,calc(var(--py) + 46px));text-align:center;z-index:6;pointer-events:none;opacity:0}
 #wn h2{font-size:clamp(36px,4.6vw,72px);font-weight:300;letter-spacing:-.015em;line-height:1}
 #wn h2 b{font-weight:300;display:inline-block;transition:none}
 #wn h2 b.p{animation:wnp .56s cubic-bezier(.65,0,.35,1) forwards}
@@ -277,7 +277,12 @@ window.mgHubMedia=()=>{if(HM)return;HM=1;WALL.src='media/wall.webp';
 
 // ---------- THE point: one place for the intro and the ring ----------
 let W,H,ph,PX,PY,DPR,maxR,tiles=[],G,els=[],lines=[],ell;
-function build(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;ph=W<700;PX=W/2;PY=H*(ph?.53:.63);
+// V54 the ring: cards orbit the dot (centre-anchored). Back card scale SB; the front card's top stays clear of the dot.
+const SB=.418;let RGm=null;
+function ringGeo(){const top=ph?88:86,botY=H-(ph?168:100),nameH=ph?150:140,av=botY-nameH-top,gap=ph?14:18;
+ let ch=(av-2*gap)/(1+(1+SB)/2),cw=Math.min(ch*16/9,W*(ph?.8:.56));ch=cw*9/16;let ry=ch/2+gap;const sl=Math.max(0,av-(2*ry+ch*(1+SB)/2));ry+=Math.min(sl*.3,ch*.25);
+ const used=2*ry+ch*(1+SB)/2;return {cw,ch,ry,rx:cw*(ph?.86:1.08),py:top+ry+SB*ch/2+Math.max(0,av-used)/2}}
+function build(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;ph=W<700;PX=W/2;RGm=ringGeo();PY=RGm.py;
  document.body.style.setProperty('--px',PX+'px');document.body.style.setProperty('--py',PY+'px');
  cv.width=W*DPR;cv.height=H*DPR;cv.style.width=W+'px';cv.style.height=H+'px';
  Object.assign(wf.style,{width:W+'px',height:H+'px'});
@@ -290,12 +295,12 @@ function build(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;
  tiles.sort((a,b)=>a.d-b.d).forEach((t,i)=>t.n=i+1);
  $('#sub').textContent=ph?'Touch and hold · the work comes in':'Press and hold, or scroll down · the work comes in';
  // the ring of worlds around the same point
- {const top=ph?96:92,cw=Math.min(W*(ph?.86:.58),(PY-26-top)*16/9);G={cx:PX,cy:PY,cw,ch:cw*9/16,base:PY-24,rx:cw*.9};const R=document.documentElement.style;R.setProperty('--rcy',(PY-24-cw*9/32)+'px');R.setProperty('--rcw',cw+'px')}
+ {const {cw,ch,ry,rx}=RGm;G={cx:PX,cy:PY,cw,ch,base:PY,rx,ry};const R=document.documentElement.style;R.setProperty('--rcy',(PY+ry)+'px');R.setProperty('--rcw',cw+'px');R.setProperty('--wny',(PY+ry+ch/2+(ph?20:24))+'px')}
  document.body.style.setProperty('--cw',G.cw+'px');document.body.style.setProperty('--ch',G.ch+'px');
  const card=w=>{const m=MED[w[0]],tri=m.p.length>1,c=tri?1:0;return `<div class=b0><div class="pv${tri?' tri':''}"${m.v?` data-v="${m.v}"`:''} data-p="${m.p[c]}">`+m.p.map((f,k)=>`<img${k===c?' class=c':''} ${HM?'src':'data-src'}="media/${f}" alt="" decoding=async>`).join('')+'</div></div>'};
  $('#pls').innerHTML=WL.map((w,i)=>`<div class="pl${seen.has(w[0])?' seen':''}" data-i=${i}><span class=stk>${card(w)}</span><span class=nm>${w[1]}</span></div>`).join('');
  const rg=$('#rg');rg.setAttribute('width',W);rg.setAttribute('height',H);
- rg.innerHTML=`<ellipse cx="${G.cx}" cy="${G.cy}" rx="0" ry="0" fill="none" stroke="rgba(244,238,230,.07)" />`+WL.map((w,i)=>`<line data-i=${i} stroke-dasharray="3 6" />`).join('');
+ rg.innerHTML=`<ellipse cx="${G.cx}" cy="${G.cy}" rx="0" ry="0" fill="none" stroke="rgba(244,238,230,.13)" />`+WL.map((w,i)=>`<line data-i=${i} stroke-dasharray="3 6" />`).join('');
  ell=rg.querySelector('ellipse');els=[...document.querySelectorAll('.pl')];lines=[...rg.querySelectorAll('line')];
  els.forEach((el,i)=>el.addEventListener('click',()=>{if(moved||st!=='hub'||going)return;if(i===front){pullT=1;poke()}else{fling=0;rotT=nearest(i);poke()}}));
  front=-1;if(st!=='idle'&&st!=='world'){setFront(mod(Math.round(rot),N));layoutHub()}}
@@ -327,7 +332,7 @@ function setFront(f){if(f===front)return;front=f;if(st==='hub')snd('tick');els.f
 function flip(){}
 // V30 the front world's name is pulled (300→700, celluloid→tungsten), its proof line rises in under it
 function wnSet(f){const w=WT[WL[f][0]];$('#wn').innerHTML=`<div class=in><h2>${w[0]}</h2><p>${w[1]}</p><p class=k>${w[2]}</p></div>`;
- const b=$('#wn h2 b');if(b)setTimeout(()=>b.classList.add('p'),120)}
+ setTimeout(()=>{const b=$('#wn h2 b');if(b)b.classList.add('p')},120)}   // V53: look the word up late (Arabic swaps the h2 first)
 
 function coachTo(which){if(introCoach){introCoach.remove();introCoach=null}
  if(which==='intro')introCoach=coach({keep:1,dock:1,d:[[['Press & hold'],'the mouse or Space · or scroll ↓ · everything comes in']],p:[[['Touch & hold'],'everything comes in']]});
@@ -590,17 +595,16 @@ function drawWall(dt){const e=ease(p),z=1+.32*e;
    if(w>64){ctx.fillStyle=`rgba(255,255,255,${.8*m})`;ctx.font=`600 ${Math.round(h*.26)}px Outfit`;ctx.fillText(String(t.n).padStart(3,'0'),x0+w*.07,y0+h*.3)}}
   ctx.restore()}
  ctx.globalAlpha=1;return absorbed}
-function layoutHub(){const {cx,cw,ch,base}=G,pe=easeOut(pull),eE=easeOut(clamp(bu/.8,0,1)),gap=ph?14:26,S1=ph?.0:.54,S2=.42;
- els.forEach((el,i)=>{let k=mod(i-rot+N/2,N)-N/2;const a=Math.abs(k),sg=Math.sign(k);
-  // size: the front screen is big, its neighbours rest beside it, the rest go small and fade at the ends
-  const s0=a<1?1-(1-S1)*a:S1-(S1-S2)*Math.min(1,a-1),off=sg*(Math.min(a,1)*(cw/2+gap+cw*S1/2)+Math.max(0,a-1)*(cw*S2+gap));
-  const x=cx+off,yb=base;                                      // every screen stands on the line just above the dot
+function layoutHub(){const {cx,cw,ch,rx,ry}=G,pe=easeOut(pull),eE=easeOut(clamp(bu/.8,0,1)),KD=(1-SB)/(1+SB);
+ els.forEach((el,i)=>{let k=mod(i-rot+N/2,N)-N/2;const a=Math.abs(k),th=k*2*Math.PI/N,c=Math.cos(th),sn=Math.sin(th);
+  // V54 on the ring: depth from the angle (front 1, back SB); a slight turn so the sides face the dot
+  const s0=(1+KD*c)/(1+KD),x=cx+rx*sn,yb=PY+ry*c;
   const kk=Math.round(a),bi=clamp((bu-kk*.09)/.7,0,1),eb=easeOut(bi);   // born from the dot: the front one first
-  const X=cx+(x-cx)*eb,Y=PY+(yb-PY)*eb;let s=s0*(.04+.96*eb),op=(a<1?1:a<2?.6-.25*(a-1):Math.max(0,.35*(1-(a-2)/.6)))*sstep(0,.3,bi);
+  const X=cx+(x-cx)*eb,Y=PY+(yb-PY)*eb;let s=s0*(.04+.96*eb),op=(.34+.66*Math.pow((1+c)/2,1.3))*sstep(0,.3,bi);
   if(i===front)s*=1+pe*.08;else op*=1-pe*.85;
-  el.style.transform=`translate(${(X-cw/2).toFixed(2)}px,${(Y-ch).toFixed(2)}px) scale(${s.toFixed(4)})`;el.style.zIndex=100-Math.round(a*10);el.style.opacity=op.toFixed(3);el.style.pointerEvents=op>.2?'':'none';
+  el.style.transform=`translate(${(X-cw/2).toFixed(2)}px,${(Y-ch/2).toFixed(2)}px) scale(${s.toFixed(4)}) perspective(${Math.round(cw*2.4)}px) rotateY(${(sn*24*eb).toFixed(2)}deg)`;el.style.zIndex=100+Math.round(c*40);el.style.opacity=op.toFixed(3);el.style.pointerEvents=op>.3?'':'none';
   const l=lines[i];l.setAttribute('x1',cx);l.setAttribute('y1',PY);l.setAttribute('x2',X);l.setAttribute('y2',Y);l.style.opacity=(eb*op*.8).toFixed(3)});
- ell.setAttribute('rx',0);ell.setAttribute('ry',0);
+ ell.setAttribute('rx',(rx*eE).toFixed(1));ell.setAttribute('ry',(ry*eE).toFixed(1));ell.style.opacity=(1-pe).toFixed(3);
  const hv=sstep(.45,1,bu);$('#hh').style.opacity=hv;$('#hh').style.transform=`translateY(${(1-hv)*12}px)`;
  $('#wn').style.opacity=(hv*(1-pe)).toFixed(3);
  const cb=$('#ctb'),hb=$('#hb');cb.style.opacity=hb.style.opacity=(hv*(1-pe)).toFixed(3);hb.classList.toggle('on',st==='hub'&&!going&&pull<.05);document.querySelectorAll('.rar').forEach(b=>{b.style.opacity=(hv*(1-pe)).toFixed(3);b.classList.toggle('on',st==='hub'&&!going&&pull<.05)});cb.classList.toggle('on',st==='hub'&&!going&&pull<.05)}

@@ -290,7 +290,7 @@ function frame(now){if(!vis){requestAnimationFrame(frame);return}
       cx.strokeStyle=s.t?`rgba(255,159,28,${a})`:`rgba(244,238,230,${a})`;cx.lineWidth=s.t?1.4:1;cx.beginPath();
       cx.moveTo(vw/2+Math.cos(s.a)*R*p2,vh/2+Math.sin(s.a)*R*p2);cx.lineTo(vw/2+Math.cos(s.a)*R*p1,vh/2+Math.sin(s.a)*R*p1);cx.stroke()}}
   cx.restore();
-  if(started){cx.fillStyle='#FF9F1C';cx.beginPath();cx.arc(vw/2-camX*.05,vh/2-camY*.05,3.2+spn*2,0,7);cx.fill()}
+  if(started){cx.fillStyle='rgba(255,159,28,.16)';cx.beginPath();cx.arc(vw/2-camX*.05,vh/2-camY*.05,2.4+spn*1.5,0,7);cx.fill()}  // V2 2026-12-06: centre dot almost gone (it sat on the text on phones)
   // objects
   for(const o of O){const d=o.z-camZ,e=o.el;
     const op=d<40?0:o.max*cl((2400-d)/700)*cl((d-180)/(o.main?320:260));
