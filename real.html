@@ -18,6 +18,7 @@ body{--bg:#0F1113;--ink:#E6E9EC;--chrome:#E6E9EC;--sub:#8B939C;--acc:#FF9F1C;--d
 .lay.off{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s ease,transform .48s cubic-bezier(.2,.8,.2,1),visibility 0s .48s}
 /* depth 0 · the bin */
 .hd{position:absolute;left:var(--mx);top:88px}
+html.mg-ar #grp .hd{left:auto;right:var(--mr,var(--mx));direction:rtl;text-align:right}html.mg-ar .gc .tx{direction:rtl;text-align:right}   /* V2 2026-12-06: Arabic reads from the right edge */
 .hd h1{font-weight:300;font-size:40px;letter-spacing:-.02em;line-height:1}.hd h1 b{font-weight:700}
 .hd p{margin-top:10px;font-size:12px;letter-spacing:.04em;color:var(--sub);line-height:1.5}
 .clin{margin-top:16px;max-width:760px}.clin b{display:block;font-size:17px;font-weight:600;letter-spacing:-.01em;color:var(--tu,#FF9F1C)}.clin span{display:block;margin-top:5px;font-size:12px;line-height:1.5;color:var(--sub)}
@@ -117,7 +118,7 @@ const st={lv:'grp',g:0,k:0,c:0,f:null,busy:false};
 const bin=$('#bin'),meta=$('#meta'),mon=$('#mon'),fv=vbind($('#fv')),eh=$('#eh'),tcEl=$('#tc'),tl=$('#tl'),tk=$('#tk'),ru=$('#ru'),v1=$('#v1'),a1=$('#a1'),ph=$('#ph'),lh=$('#lh'),cutsEl=$('#cuts');
 const rail=zrail(j=>jump(j)),hint=zhint(),AR=zarrows(d=>next(d));
 const PHN=()=>innerWidth<700,MX=()=>PHN()?18:Math.max(80,innerWidth*.065),MR=()=>PHN()?18:Math.max(MX(),172);
-document.body.style.setProperty('--mx',MX()+'px');
+document.body.style.setProperty('--mx',MX()+'px');document.body.style.setProperty('--mr',MR()+'px');
 // ---------- depth 0: all work, one card per series or film, in order ----------
 const grp=$('#grp'),gcards=$('#gcards'),one=g=>!GR[g].G,GF=g=>FL.filter(f=>f.g===g);
 grp.querySelector('.hd p').textContent=`${FL.length} films · ${GR.filter(g=>g.G).length} series`;
@@ -251,7 +252,7 @@ function ui(){CTA.set(st.lv==='edit'||st.lv==='cuts');const L=LVS(),G=GR[st.g],f
 // Enter at the cuts = watch from that cut (scroll ↓ there only nudges: it is the deepest)
 addEventListener('keydown',e=>{if(e.key==='Enter'&&st.lv==='cuts'&&!(e.target.closest&&e.target.closest('.top'))){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat&&!st.busy)step(()=>cutsToEdit(st.c))}},true);
 zctl({y:d=>d>0?zIn():zBack(),x:next,key:e=>{if(e.key===' '&&st.lv==='edit'){e.preventDefault();fv.paused?vplay(fv):fv.pause()}}});
-addEventListener('resize',()=>{document.body.style.setProperty('--mx',MX()+'px');layoutGrp();if(st.lv==='bin')layoutBin();const f=st.f;
+addEventListener('resize',()=>{document.body.style.setProperty('--mx',MX()+'px');document.body.style.setProperty('--mr',MR()+'px');layoutGrp();if(st.lv==='bin')layoutBin();const f=st.f;
  if(st.lv==='edit'){buildEdit(f);place(mon,geo(f).mon);editOn(true)}else if(st.lv==='cuts'){buildEdit(f);setCut(st.c,true)}});
 layoutGrp();focusGrp(0);
 </script></body></html>
