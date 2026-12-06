@@ -226,7 +226,7 @@ let born=performance.now(),t0=0,lastF=0;window.__fiLong=0;window.__fiN=0;
 function frame(){if(done)return;const n=performance.now();if(lastF){window.__fiN++;if(n-lastF>26)window.__fiLong++}lastF=n;let t=(n-t0)/1000;
  if(!pick&&CHO()){if(t>=T_CH&&!chT)showCh(n);if(t>=T_HOLD){if(held){requestAnimationFrame(frame);return}held=1;t=T_HOLD;setTimeout(holdPrep,50)}}   // the lockup holds still until a pick
  draw(t);if(!done)requestAnimationFrame(frame)}
-const CHB=q('.ch'),bT=CHB.children[0],bO=CHB.children[1];
+const CHB=q('.ch'),bT=CHB.querySelector('button.p'),bO=CHB.querySelector('button.g');
 const hubMedia=()=>{try{window.mgHubMedia&&mgHubMedia()}catch(_){}};
 // V47 the tour layer and then the hub's media load once the lockup has frozen (nothing animates then), not while it still settles
 function holdPrep(){if(pick||done)return;try{window.mgTourPrep&&mgTourPrep()}catch(_){}setTimeout(()=>{if(!pick)hubMedia()},400)}
