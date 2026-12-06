@@ -240,7 +240,10 @@ bT.addEventListener('click',e=>{e.stopPropagation();pickTour()});bO.addEventList
 // 2026-12-06 "Just tell me what you do" is a real box: the text goes to WhatsApp prefilled (page language); empty = focus the box; mailto below as fallback
 {const JF=q('.jt'),JI=JF.querySelector('input');JF.addEventListener('submit',e=>{e.preventDefault();e.stopPropagation();const v=JI.value.trim();if(!v){JI.focus();return}
  const AR=window.MG_LANG==='ar',m=(AR?'هلا MAGNETAR، هذا اللي نسويه: ':'Hi MAGNETAR, here is what we do: ')+v;window.open('https://wa.me/201015635673?text='+encodeURIComponent(m),'_blank','noopener')});
- const jm=q('.jm');const mf=()=>{const v=JI.value.trim(),AR=window.MG_LANG==='ar';jm.href='mailto:magnetarstudio.hq@gmail.com?subject='+encodeURIComponent(AR?'فيديو مع MAGNETAR':'A video with MAGNETAR')+(v?'&body='+encodeURIComponent(v):'')};JI.addEventListener('input',mf);document.addEventListener('mglang',mf);mf()}
+ const jm=q('.jm');const mf=()=>{const v=JI.value.trim(),AR=window.MG_LANG==='ar';jm.href='mailto:magnetarstudio.hq@gmail.com?subject='+encodeURIComponent(AR?'فيديو مع MAGNETAR':'A video with MAGNETAR')+(v?'&body='+encodeURIComponent(v):'')};JI.addEventListener('input',mf);document.addEventListener('mglang',mf);mf();
+ // V2 2026-12-06: a language switch rebuilds the slogan's words (hidden by default); if the words were already up, show the new ones too
+ document.addEventListener('mglang',()=>setTimeout(()=>{const n=q('.nm span'),sl=q('.sl');if(!n||!sl||!(+n.style.opacity>.5))return;
+  [...sl.children].forEach(s=>{s.style.opacity=1;s.style.transform='none';s.style.filter='none'});const b=sl.querySelector('b');if(b){b.style.fontWeight=700;b.style.color='rgb(255,159,28)'}},60))}
 function start(){if(started||done)return;started=true;assign();VIDS.forEach(o=>{o.v.play().catch(()=>{})});t0=performance.now();requestAnimationFrame(frame)}
 function handOver(){if(handed)return;handed=true;window.__fiHubPrep=1;window.__holdBurst=false;hubMedia();snd('out',{vol:1.6});requestAnimationFrame(()=>end(0))}
 function end(fade=.25){if(done)return;done=true;window.__holdBurst=false;window.__fiHubPrep=1;hubMedia();VIDS.forEach(o=>o.v.pause());

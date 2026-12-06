@@ -124,12 +124,14 @@ grp.querySelector('.hd p').textContent=`${FL.length} films · ${GR.filter(g=>g.G
 GR.forEach((G,i)=>{const L=GF(i),v=L[0].a<1,d=document.createElement('div');d.className='gc';
  d.innerHTML=`<div class=im>${(v?L.slice(0,3):[L[0]]).map(f=>`<div class=sl><img src="${P(f)}" alt="" loading=lazy></div>`).join('')}</div><div class=tx><b>${G.name}</b><span>${G.G?`${JOB[G.name]||'Series'} · ${G.n} films`:`Film · ${fmt(L[0].dur)} · ${L[0].cuts.length} cuts`}</span></div>`;
  d.onmouseenter=()=>{if(st.lv==='grp'&&!st.busy&&HOV())focusGrp(i)};d.onclick=()=>{if(st.lv!=='grp'||st.busy)return;focusGrp(i);zIn()};gcards.appendChild(d);G.el=d});
-function layoutGrp(){const ph=PHN(),hd=grp.querySelector('.hd'),W=innerWidth,H=innerHeight,mx=MX(),AW=W-mx-MR(),top=ph?Math.max(150,hd.offsetTop+hd.offsetHeight+20):Math.max(190,hd.offsetTop+hd.offsetHeight+28),AH=H-top-(ph?104:64),n=GR.length,cols=ph?3:n>6?4:3,rows=Math.ceil(n/cols),g=ph?12:22,RG=ph?16:30;let TX=ph?46:54;
- const fit=()=>{let w=(AW-g*(cols-1))/cols,ih=w*9/16;const mh=(AH-(rows-1)*RG)/rows-TX;if(ih>mh){ih=mh;w=ih*16/9}return [w,ih]};let [w,ih]=fit();
- // V2 2026-12-06 phones: three across, the full name wraps; the text block is as tall as the tallest card's text
- if(ph)for(let it=0;it<2;it++){GR.forEach(G=>{G.el.style.width=w+'px';G.el.querySelector('.tx').style.height='auto'});TX=Math.ceil(Math.max(46,...GR.map(G=>G.el.querySelector('.tx').scrollHeight)))+2;[w,ih]=fit()}
- const tw=cols*w+(cols-1)*g,th=rows*(ih+TX)+(rows-1)*RG,x0=mx+(AW-tw)/2,y0=top+Math.max(0,(AH-th)/2);
- GR.forEach((G,i)=>{const c=i%cols,r=Math.floor(i/cols);G.R={x:x0+c*(w+g),y:y0+r*(ih+TX+RG),w,h:ih};const e=G.el.style;e.left=G.R.x+'px';e.top=G.R.y+'px';e.width=w+'px';e.height=(ih+TX)+'px';G.el.querySelector('.im').style.height=ih+'px';G.el.querySelector('.tx').style.height=ph?TX+'px':''})}
+function layoutGrp(){const ph=PHN(),hd=grp.querySelector('.hd'),W=innerWidth,H=innerHeight,mx=MX(),AW=W-mx-MR(),top=ph?Math.max(150,hd.offsetTop+hd.offsetHeight+20):Math.max(190,hd.offsetTop+hd.offsetHeight+28),AH=H-top-(ph?104:64),n=GR.length,g=ph?12:22,RG=ph?16:30;let cols=3,rows=Math.ceil(n/cols),TX=ph?46:54;
+ const fit=()=>{let w=(AW-g*(cols-1))/cols,ih=w*9/16;const mh=(AH-(rows-1)*RG)/rows-TX;if(ih>mh){ih=mh;w=ih*16/9}return [w,ih]};let w,ih;
+ // V2 2026-12-06: the column count that gives the biggest cards (desktop fills the page like AI Films; phones stay three across);
+ // the text block is as tall as the tallest card's text, so full names wrap and never overlap the next row
+ const pick=()=>{const C=ph?[3]:[3,4,5,6],W1=C.map(c=>{cols=c;rows=Math.ceil(n/c);return fit()[0]}),bw=Math.max(...W1);let bc=3;C.forEach((c,k)=>{if(W1[k]>=bw*.9)bc=c});cols=bc;rows=Math.ceil(n/bc);[w,ih]=fit()};pick();
+ for(let it=0;it<2;it++){GR.forEach(G=>{G.el.style.width=w+'px';G.el.querySelector('.tx').style.height='auto'});TX=Math.ceil(Math.max(ph?46:54,...GR.map(G=>G.el.querySelector('.tx').scrollHeight)))+2;pick()}
+ const th=rows*(ih+TX)+(rows-1)*RG,y0=top+Math.max(0,(AH-th)/2);
+ GR.forEach((G,i)=>{const c=i%cols,r=Math.floor(i/cols),inRow=r<rows-1?cols:n-cols*(rows-1),x0=mx+(AW-(inRow*w+(inRow-1)*g))/2;G.R={x:x0+c*(w+g),y:y0+r*(ih+TX+RG),w,h:ih};const e=G.el.style;e.left=G.R.x+'px';e.top=G.R.y+'px';e.width=w+'px';e.height=(ih+TX)+'px';G.el.querySelector('.im').style.height=ih+'px';G.el.querySelector('.tx').style.height=TX+'px'})}
 function focusGrp(i){st.g=i;GR.forEach((G,j)=>G.el.classList.toggle('fo',j===i));const L=GF(i),sl=GR[i].el.querySelectorAll('.sl'),m=Math.floor(sl.length/2),f=L[Math.min(m,L.length-1)];
  pv.ontimeupdate=null;preview(sl[m],PV(f),0);ui()}
 // ---------- depth 1: one series, only its films, in a clean grid ----------

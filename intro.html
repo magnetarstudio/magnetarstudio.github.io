@@ -602,10 +602,10 @@ function layoutHub(){const {cx,cw,ch,rx,ry}=G,pe=easeOut(pull),eE=easeOut(clamp(
   // V54 on the ring: depth from the angle (front 1, back SB); a slight turn so the sides face the dot
   const s0=(1+KD*c)/(1+KD),x=cx+rx*sn,yb=PY+ry*c;
   const kk=Math.round(a),bi=clamp((bu-kk*.09)/.7,0,1),eb=easeOut(bi);   // born from the dot: the front one first
-  const X=cx+(x-cx)*eb,Y=PY+(yb-PY)*eb;let s=s0*(.04+.96*eb),op=(.34+.66*Math.pow((1+c)/2,1.3))*sstep(0,.3,bi);
+  const X=cx+(x-cx)*eb,Y=PY+(yb-PY)*eb;let s=s0*(.04+.96*eb);const dep=.34+.66*Math.pow((1+c)/2,1.3);let op=sstep(0,.3,bi);   // V2 2026-12-06: back worlds are solid and dimmed (not see-through), so the ring line stays behind them
   if(i===front)s*=1+pe*.08;else op*=1-pe*.85;
-  el.style.transform=`translate(${(X-cw/2).toFixed(2)}px,${(Y-ch/2).toFixed(2)}px) scale(${s.toFixed(4)}) perspective(${Math.round(cw*2.4)}px) rotateY(${(sn*24*eb).toFixed(2)}deg)`;el.style.zIndex=100+Math.round(c*40);el.style.opacity=op.toFixed(3);el.style.pointerEvents=op>.3?'':'none';
-  const l=lines[i];l.setAttribute('x1',cx);l.setAttribute('y1',PY);l.setAttribute('x2',X);l.setAttribute('y2',Y);l.style.opacity=(eb*op*.8).toFixed(3)});
+  el.style.transform=`translate(${(X-cw/2).toFixed(2)}px,${(Y-ch/2).toFixed(2)}px) scale(${s.toFixed(4)}) perspective(${Math.round(cw*2.4)}px) rotateY(${(sn*24*eb).toFixed(2)}deg)`;el.style.zIndex=100+Math.round(c*40);el.style.opacity=op.toFixed(3);el.style.filter=dep>.99?'':`brightness(${Math.pow(dep,1.25).toFixed(3)})`;el.style.pointerEvents=op*dep>.3?'':'none';
+  const l=lines[i];l.setAttribute('x1',cx);l.setAttribute('y1',PY);l.setAttribute('x2',X);l.setAttribute('y2',Y);l.style.opacity=(eb*op*dep*.8).toFixed(3)});
  ell.setAttribute('rx',(rx*eE).toFixed(1));ell.setAttribute('ry',(ry*eE).toFixed(1));ell.style.opacity=(1-pe).toFixed(3);
  const hv=sstep(.45,1,bu);$('#hh').style.opacity=hv;$('#hh').style.transform=`translateY(${(1-hv)*12}px)`;
  $('#wn').style.opacity=(hv*(1-pe)).toFixed(3);
@@ -753,4 +753,4 @@ requestAnimationFrame(frame);
 Object.defineProperty(window,'__p',{get:()=>({p:+p.toFixed(2),state:st,bu:+bu.toFixed(2)})});
 Object.defineProperty(window,'__c',{get:()=>({st,on:ct.classList.contains('on'),in:ct.classList.contains('in'),from:ctFrom,focus:document.activeElement&&(document.activeElement.dataset.w||document.activeElement.dataset.k||document.activeElement.dataset.p||document.activeElement.dataset.g&&document.activeElement.textContent||document.activeElement.id)||'',sel:[...document.querySelectorAll('#chips .sel')].map(b=>b.dataset.k),step:ctS,pk:ctPk,brief:brief()})});
 Object.defineProperty(window,'__h',{get:()=>({rot:+rot.toFixed(2),front,key:front>=0?WL[front][0]:'',pull:+pull.toFixed(2),going,st,zi:+zi.toFixed(2),ready:!!(fr&&fr.ready),fr:fr?fr.key:'',seen:[...seen]})});
-</script><script src="feed_intro.js?v=53"></script></body></html>
+</script><script src="feed_intro.js?v=54"></script></body></html>
